@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="مختبر حواس الهاتف الذكي لدرس BTEC IT A3.1: وظائف الجهاز هي حواس التطبيق.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>مختبر حواس الهاتف الذكي — A3.1</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect rx='22' width='100' height='100' fill='%23070b16'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%2322d3ee' stroke-width='6'/%3E%3Cpath d='M50 28 v18' stroke='%2334d399' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b16;
+      --card: rgba(15, 23, 42, 0.82);
+      --line: rgba(125, 211, 252, 0.22);
+      --text: #e8eef9;
+      --muted: #a8b6cf;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --pink: #f472b6;
+      --rose: #fb7185;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(900px 480px at 50% -10%, rgba(34, 211, 238, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    button, input { font-family: inherit; font-size: 16px; }
+    button { cursor: pointer; touch-action: manipulation; user-select: none; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    button:active { transform: scale(0.98); }
+    h1, h2, h3, p { margin: 0 0 8px; }
+    h1 { font-size: 1.55rem; line-height: 1.35; }
+    h2 { font-size: 1.28rem; line-height: 1.35; }
+    .app {
+      width: min(480px, 100%);
+      margin-inline: auto;
+      min-height: 100dvh;
+      position: relative;
+      background: linear-gradient(180deg, #141c33 0%, #0c1324 240px, #0b1224 100%);
+      box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.16), 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+    .app::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(#000 0%, transparent 88%);
+    }
+    header, main { position: relative; z-index: 1; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(8, 12, 24, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .banner {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .topbar strong { display: block; font-size: 1rem; }
+    .topbar small { color: var(--muted); }
+    #muteBtn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.8);
+      color: white;
+      font-size: 1.25rem;
+    }
+    .bar { height: 4px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 10px; }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.35s ease;
+    }
+    .steps {
+      list-style: none;
+      display: flex;
+      margin: 10px 0 0;
+      padding: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      background: #243044;
+    }
+    .steps li { flex: 1; text-align: center; position: relative; z-index: 1; }
+    .steps span {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e293b;
+      color: #dbe7f5;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .steps small { display: block; margin-top: 3px; color: #94a3b8; font-size: 11px; }
+    .steps li.is-done span { background: var(--emerald); color: #042f2e; }
+    .steps li.is-current span { background: var(--cyan); color: #042f2e; box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2); }
+    .steps li.is-current small { color: #67e8f9; }
+    .progress-label { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: 0.82rem; }
+    main { padding: 12px 14px 24px; }
+    body.lab .app { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+    .screen { display: none; animation: rise 0.35s ease; }
+    .screen.active { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .eyebrow { color: var(--cyan); font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    .lede { color: #d5deee; font-size: 1.02rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chips span, .chip {
+      background: rgba(34, 211, 238, 0.1);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .card, .howto, .takeaway, .sim, .qcard, .cert {
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .howto {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.55));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+    }
+    .howto h2 { color: #fde68a; font-size: 1.08rem; }
+    .howto ol { margin: 0; padding: 0 1.15rem 0 0; }
+    .howto li { margin: 6px 0; }
+    .howto li::marker { color: var(--amber); font-weight: 800; }
+    .takeaway {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .takeaway h3 { color: #6ee7b7; font-size: 1rem; }
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      scroll-margin-bottom: 120px;
+      border-radius: 16px;
+      border: 0;
+      font-weight: 800;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22d3ee, #34d399);
+      color: #042f2e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #451a03;
+    }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+    .fake-popup {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 10px 12px 0;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .fake-popup small { color: #64748b; }
+    .fake-popup p { font-weight: 700; margin: 6px 0; }
+    .fake-popup div { display: flex; border-top: 1px solid #e2e8f0; }
+    .fake-popup span { flex: 1; padding: 8px; font-weight: 800; }
+    .fake-popup span + span { color: #0284c7; border-inline-start: 1px solid #e2e8f0; }
+    .pbadge { border-radius: 999px; padding: 8px 12px; margin-top: 8px; font-weight: 700; }
+    .pbadge.ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pbadge.bad { background: rgba(251, 191, 36, 0.14); color: #fcd34d; }
+    .pbadge.wait { background: rgba(34, 211, 238, 0.12); color: #a5f3fc; }
+    .kicker { color: var(--cyan); font-weight: 700; font-size: 0.82rem; }
+    .tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+    .swatches { display: flex; gap: 8px; }
+    .swatch {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      padding: 0;
+      margin: 0;
+    }
+    .swatch[aria-pressed="true"] { border-color: white; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25); }
+    .pad {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background-color: #070d1a;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    #draw { display: block; width: 100%; height: 230px; background: transparent; touch-action: none; cursor: crosshair; }
+    .hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7dd3fc;
+      font-weight: 800;
+      pointer-events: none;
+    }
+    .pad.has-ink .hint { display: none; }
+    .pad.flash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.72);
+      animation: flash 0.45s ease forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat {
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+    .stat span, .muted { color: var(--muted); font-size: 0.88rem; }
+    .stat b { display: block; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+    .badge-act {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .is-still { background: #1e293b; color: #e2e8f0; }
+    .is-walk { background: rgba(34, 211, 238, 0.16); color: #67e8f9; }
+    .is-run { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+    .is-shake { background: rgba(251, 191, 36, 0.18); color: #fcd34d; }
+    .formula, .axes {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, Consolas, monospace;
+      background: #020617;
+      color: #67e8f9;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+    .spark { display: flex; align-items: flex-end; gap: 2px; height: 46px; margin-top: 8px; }
+    .spark i {
+      flex: 1;
+      display: block;
+      height: 6%;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(#22d3ee, #34d399);
+    }
+    .sim {
+      border: 1px dashed rgba(34, 211, 238, 0.5);
+      background: rgba(8, 47, 73, 0.35);
+    }
+    .sim-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .sim-badge strong { color: #fcd34d; }
+    .wait {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: #a5f3fc;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      direction: ltr;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1e293b, #22d3ee);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      margin-top: -9px;
+      border-radius: 50%;
+      background: #ecfeff;
+      border: 3px solid #22d3ee;
+      box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.15);
+    }
+    input[type="range"]::-moz-range-track { height: 10px; border: 0; border-radius: 999px; background: #164e63; }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px; height: 28px; border-radius: 50%; background: #ecfeff; border: 3px solid #22d3ee;
+    }
+    .range-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.8rem; }
+    label.check { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; }
+    .lux-hero { display: flex; align-items: baseline; gap: 8px; }
+    .lux-hero b { font-size: 3rem; line-height: 1; color: white; font-variant-numeric: tabular-nums; }
+    .adaptive {
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 10px;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .adaptive.is-day { background: #f8fafc; color: #0b1220; border: 3px solid #0f172a; }
+    .adaptive.is-night {
+      background: #020617;
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+    .ad-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-weight: 800; }
+    .mini-map {
+      position: relative;
+      height: 132px;
+      margin: 10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .adaptive.is-night .mini-map { background: #0b1730; }
+    .adaptive.is-day .mini-map { background: #e2e8f0; }
+    .road { position: absolute; display: block; }
+    .road.h { top: 42%; left: 0; right: 0; height: 8px; }
+    .road.h2 { top: 70%; left: 8%; right: 18%; height: 6px; }
+    .road.v { top: 0; bottom: 0; left: 38%; width: 8px; }
+    .adaptive.is-day .road { background: #0f172a; }
+    .adaptive.is-night .road { background: rgba(34, 211, 238, 0.9); }
+    .pin, .you { position: absolute; border-radius: 50%; }
+    .pin { width: 14px; height: 14px; top: 28%; left: 62%; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25); }
+    .you { width: 16px; height: 16px; top: 62%; left: 22%; background: #10b981; border: 2px solid white; }
+    .order-line { font-weight: 800; }
+    #luxVideo {
+      width: 64px;
+      height: 48px;
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
+    }
+    #luxVideo.is-visible {
+      position: static;
+      opacity: 1;
+      width: 100%;
+      height: 140px;
+      margin-top: 8px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .compass-wrap { text-align: center; }
+    .compass {
+      width: min(270px, 78vw);
+      aspect-ratio: 1;
+      margin: 8px auto;
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(11, 18, 36, 0.94) 0 60%, transparent 61%),
+        repeating-conic-gradient(from 0deg, rgba(226, 232, 240, 0.75) 0 1.4deg, transparent 1.4deg 30deg);
+      box-shadow: inset 0 0 0 12px #10182c, inset 0 0 0 14px rgba(34, 211, 238, 0.45), 0 0 36px rgba(34, 211, 238, 0.16);
+      user-select: none;
+    }
+    .mark {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 12px solid var(--amber);
+    }
+    .rose { position: absolute; inset: 0; transition: transform 0.15s linear; }
+    .needle-n, .needle-s { position: absolute; left: 50%; width: 14px; transform: translateX(-50%); }
+    .needle-n {
+      top: 16%;
+      height: 34%;
+      background: linear-gradient(#ecfeff, #22d3ee);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.85));
+    }
+    .needle-s {
+      bottom: 16%;
+      height: 34%;
+      background: linear-gradient(#fb7185, #9f1239);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .rose-n {
+      position: absolute;
+      top: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #a5f3fc;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #e2e8f0;
+      box-shadow: 0 0 0 4px #0b1224, 0 0 0 6px #22d3ee;
+      z-index: 2;
+    }
+    .head-read { font-size: 1.35rem; font-weight: 800; }
+    .head-read b { color: var(--cyan); }
+    .kv { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    .kv b { font-variant-numeric: tabular-nums; direction: ltr; }
+    .warn {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+    .meter { height: 10px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-top: 6px; }
+    .meter span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fbbf24, #fb7185); }
+    .poll-q, .qcard p { font-weight: 700; }
+    .qcard {
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .qcard button, #poll button {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin-top: 8px;
+      min-height: 52px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .qcard button.is-correct, #poll button.is-correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.18);
+      color: #d1fae5;
+    }
+    .qcard button.is-wrong, #poll button.is-wrong {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.15);
+      color: #ffe4e6;
+    }
+    .why, .feedback { margin-top: 8px; font-size: 0.95rem; }
+    .is-good { color: #a7f3d0; }
+    .is-bad { color: #fecdd3; }
+    .audit-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .audit-name strong { display: block; }
+    .audit-name small { display: block; color: #94a3b8; font-size: 0.78rem; direction: ltr; text-align: right; }
+    .pill {
+      flex: 0 1 46%;
+      text-align: center;
+      border-radius: 999px;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .pill.ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pill.bad { background: rgba(251, 191, 36, 0.14); color: #fcd34d; }
+    .pill.wait { background: rgba(34, 211, 238, 0.12); color: #a5f3fc; }
+    #auditMount h3 { margin-top: 14px; font-size: 1rem; color: #fde68a; }
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: #020617;
+      color: #a5f3fc;
+      border-radius: 14px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .cert {
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 96px;
+      text-align: center;
+      background:
+        radial-gradient(380px 140px at 50% 0%, rgba(52, 211, 153, 0.28), transparent 60%),
+        #0b1224;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+    }
+    .medal {
+      width: 86px;
+      height: 86px;
+      margin: 4px auto 8px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #042f2e;
+      background: conic-gradient(from 20deg, #22d3ee, #34d399, #fbbf24, #22d3ee);
+      box-shadow: 0 0 0 6px #0b1224, 0 0 28px rgba(52, 211, 153, 0.4);
+    }
+    .cert h2 { font-size: 1.25rem; }
+    .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; text-align: center; }
+    .cert-grid div { background: rgba(2, 6, 23, 0.5); border-radius: 16px; padding: 10px; }
+    .cert-grid span { color: var(--muted); font-size: 0.82rem; }
+    .cert-grid b { display: block; font-size: 1.35rem; }
+    .cert .chips { justify-content: center; }
+    .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .confetti i {
+      position: absolute;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: fall 1.15s ease-in forwards;
+    }
+    @keyframes fall { to { transform: translateY(280px) rotate(200deg); opacity: 0; } }
+    .foot { margin-top: 18px; text-align: center; color: #7c8aa5; font-size: 0.8rem; }
+    .dock {
+      position: fixed;
+      z-index: 40;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(480px, 100%);
+      display: flex;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(7, 11, 22, 0.94);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(14px);
+    }
+    .dock .btn { margin-top: 0; }
+    .dock .btn-primary { flex: 1.4; }
+    .dock .btn-ghost { flex: 1; }
+    .toast {
+      position: fixed;
+      z-index: 60;
+      left: 50%;
+      bottom: calc(102px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
+      width: min(440px, calc(100% - 24px));
+      background: #042f2e;
+      color: #ecfdf5;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 360px) {
+      h1 { font-size: 1.35rem; }
+      .compass { width: min(230px, 86vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div id="secureBanner" class="banner" hidden>
+        هذه الصفحة مفتوحة بدون HTTPS. حساسات الحركة والموقع والكاميرا تعمل عبر رابط آمن مثل GitHub Pages. وضع المحاكاة جاهز هنا لإكمال الدرس.
+      </div>
+      <div class="topbar">
+        <div>
+          <strong>مختبر A3.1</strong>
+          <small>وظائف الجهاز — حواس التطبيق</small>
+        </div>
+        <button type="button" id="muteBtn" aria-pressed="false" aria-label="كتم الصوت">🔊</button>
+      </div>
+      <div id="progress" hidden>
+        <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+        <ol class="steps" id="steps">
+          <li data-step="1" title="مقياس التسارع والهزّ"><span>1</span><small>التسارع</small></li>
+          <li data-step="2" title="حساس الإضاءة"><span>2</span><small>الإضاءة</small></li>
+          <li data-step="3" title="البوصلة وGPS"><span>3</span><small>البوصلة</small></li>
+          <li data-step="4" title="اسأل النظام أولاً"><span>4</span><small>الرادار</small></li>
+          <li data-step="5" title="تحدّي دراسة الحالة"><span>5</span><small>التحدي</small></li>
+        </ol>
+        <p id="progressLabel" class="progress-label" aria-live="polite"></p>
+      </div>
+    </header>
+    <main>
+      <section class="screen active" data-stage="0">
+        <p class="eyebrow">BTEC IT · Lesson A3.1</p>
+        <h1>مختبر حواس الهاتف الذكي (A3.1)</h1>
+        <p class="lede">وظائف الجهاز هي حواس التطبيق — اكتشفي كيف يرى هاتفك العالم ويستجيب لحركتك</p>
+        <div class="chips" aria-hidden="true">
+          <span>التسارع</span><span>الضوء</span><span>البوصلة</span><span>GPS</span><span>اسأل النظام</span>
+        </div>
+        <section class="card">
+          <p>بعد الضغط على الزر سيظهر طلب من المتصفح للوصول إلى <strong>الحركة والاتجاه</strong> <bdi dir="ltr">(Motion &amp; Orientation)</bdi> ثم <strong>الموقع</strong> <bdi dir="ltr">(Location)</bdi>. اختاري سماح حتى تعمل حواس هاتفكِ الحقيقية.</p>
+          <p class="muted">إن رفضتِ الإذن أو لم يوجد الحساس، لن يتوقف الدرس. سنفتح وضع المحاكاة، وهذا ما يفعله التطبيق الذكي: يسأل النظام أولًا ثم يوفّر بديلًا.</p>
+          <div class="fake-popup">
+            <small>مثال توضيحي — ليست الرسالة الحقيقية</small>
+            <p>يريد الموقع استخدام الحركة والاتجاه</p>
+            <div><span>رفض</span><span>سماح</span></div>
+          </div>
+        </section>
+        <button type="button" class="btn btn-primary" id="startBtn">🚀 ابدأ التجربة وفعّل حواس الهاتف</button>
+        <section id="permPanel" class="card" hidden>
+          <h2>حالة الأذونات</h2>
+          <div id="badgeMotion" class="pbadge wait">الحركة: بانتظار الإذن</div>
+          <div id="badgeOrient" class="pbadge wait">الاتجاه: بانتظار الإذن</div>
+          <div id="badgeGeo" class="pbadge wait">الموقع: بانتظار الإذن</div>
+          <p class="muted">يمكنكِ الدخول حتى لو ظهرت «محاكاة». تشغيل البديل عند رفض الإذن قرار تصميمي صحيح.</p>
+          <button type="button" class="btn btn-primary" id="enterBtn" hidden>ادخلي المحطة الأولى</button>
+        </section>
+      </section>
+
+      <section class="screen" data-stage="1">
+        <p class="kicker">المحطة 1 من 5</p>
+        <h2>مقياس التسارع والهزّ</h2>
+        <section class="howto">
+          <h2>ماذا أفعل الآن؟</h2>
+          <ol>
+            <li>ارسمي بإصبعكِ أي شكل أو اسمكِ داخل لوحة الرسم أدناه.</li>
+            <li>أمسكي هاتفكِ جيدًا و<strong>هُزّيه حركة سريعة</strong> لمسح الرسم تلقائيًا!</li>
+            <li>جرّبي المشي ببطء أو تحريك الهاتف لتشاهدي كيف يميّز الحساس بين السكون، المشي، الركض، والهزّ.</li>
+          </ol>
+        </section>
+        <div class="tools">
+          <span>لون الرسم</span>
+          <div class="swatches" id="swatches">
+            <button type="button" class="swatch" data-color="#22d3ee" style="background:#22d3ee" aria-pressed="true" aria-label="سماوي"></button>
+            <button type="button" class="swatch" data-color="#f472b6" style="background:#f472b6" aria-pressed="false" aria-label="وردي"></button>
+            <button type="button" class="swatch" data-color="#fbbf24" style="background:#fbbf24" aria-pressed="false" aria-label="ذهبي"></button>
+          </div>
+        </div>
+        <div class="pad" id="pad">
+          <canvas id="draw" width="320" height="230" aria-label="لوحة رسم باللمس"></canvas>
+          <p class="hint" id="hint">ارسمي هنا بإصبعكِ</p>
+        </div>
+        <div class="stats" style="margin-top:10px">
+          <div class="stat"><span id="magLabel">a (m/s²)</span><b id="magValue">—</b></div>
+          <div class="stat"><span>عدّاد الخطوات</span><b id="stepCount">0</b></div>
+        </div>
+        <div id="activityBadge" class="badge-act is-still">ساكن · Stationary</div>
+        <p id="formula" class="formula">a = √(x² + y² + z²)</p>
+        <p id="axes" class="axes">x —   y —   z —</p>
+        <div id="spark" class="spark" aria-hidden="true"></div>
+        <p id="magNote" class="muted">القراءة الكلية تبقى قرب 9.8 بسبب الجاذبية عند السكون. المشي والركض والهزّ تُحسب من التغيّر فوق الجاذبية.</p>
+        <p id="s1Wait" class="wait" hidden>نصغي إلى مقياس التسارع… هُزّي الهاتف بلطف أو امشي خطوتين. إن لم تصل قراءة سنفتح وضع المحاكاة.</p>
+        <section id="s1Sim" class="sim" hidden>
+          <div class="sim-badge">
+            <strong>وضع المحاكاة التفاعلي</strong>
+            <span>تم تفعيل البديل لأن هذا الحساس غير متاح أو مرفوض الإذن — وهذا يطبق قاعدة: اسأل النظام أولاً!</span>
+          </div>
+          <label for="simSlider">قوة الحركة</label>
+          <input id="simSlider" type="range" min="0" max="25" step="0.1" value="0">
+          <div class="range-scale" dir="ltr"><span>0 ساكن</span><span>25 هزّ</span></div>
+          <button type="button" class="btn btn-amber" id="shakeBtn">📳 محاكاة هزّ الجهاز</button>
+        </section>
+        <section class="takeaway">
+          <h3>خلاصة التصميم</h3>
+          <p>إيماءة «الهزّ للمسح» (Shake-to-Undo) تنفّذ أمرًا شائعًا دون زر إضافي يزدحم الشاشة. الحساس نفسه الذي مسح رسمكِ يعدّ الخطوات في تطبيقات الصحة، لأن التطبيق يفسّر الحركة.</p>
+        </section>
+      </section>
+
+      <section class="screen" data-stage="2">
+        <p class="kicker">المحطة 2 من 5</p>
+        <h2>حساس الإضاءة وتكيّف الواجهة</h2>
+        <section class="howto">
+          <h2>ماذا أفعل الآن؟</h2>
+          <ol>
+            <li>ضعي كفّ يدكِ فوق أعلى شاشة الهاتف (عند الكاميرا الأمامية) لحجب الضوء، ثم أزيليها أو وجّهي الهاتف نحو إضاءة الصف.</li>
+            <li>راقبي تغيّر مؤشر شدة الإضاءة (<span dir="ltr">LUX</span>) وكيف يغيّر التطبيق ألوانه تلقائيًا لحماية عينيكِ.</li>
+          </ol>
+        </section>
+        <section class="card">
+          <div class="lux-hero"><b id="luxValue">320</b><span>LUX</span></div>
+          <p id="luxSource" class="muted">حرّكي المنزلق أو غطّي الحساس</p>
+          <div id="adaptive" class="adaptive is-day">
+            <div class="ad-top">
+              <strong id="adMode">الوضع النهاري عالي التباين</strong>
+              <span id="adLux">320 LUX</span>
+            </div>
+            <div class="mini-map" aria-hidden="true">
+              <i class="road h"></i>
+              <i class="road h2"></i>
+              <i class="road v"></i>
+              <i class="pin"></i>
+              <i class="you"></i>
+            </div>
+            <p class="order-line">طلب 184 · شارع الرينبو · عمّان</p>
+            <p id="adCaption">نص داكن عريض وخلفية فاتحة حتى تُقرأ الخريطة تحت الشمس.</p>
+          </div>
+        </section>
+        <section class="card">
+          <label for="luxSlider">محاكي شدة الإضاءة <bdi dir="ltr">(LUX 0 - 1000)</bdi></label>
+          <input id="luxSlider" type="range" min="0" max="1000" step="1" value="320">
+          <div class="range-scale" dir="ltr"><span>0 مظلم</span><span>1000 شمس</span></div>
+          <div id="s2SimBadge" class="sim-badge" hidden>
+            <strong>وضع المحاكاة التفاعلي</strong>
+            <span>تم تفعيل البديل لأن هذا الحساس غير متاح أو مرفوض الإذن — وهذا يطبق قاعدة: اسأل النظام أولاً!</span>
+          </div>
+        </section>
+        <section class="card">
+          <button type="button" class="btn btn-ghost" id="camBtn" aria-pressed="false">استخدام الكاميرا الأمامية لقياس إضاءة الغرفة</button>
+          <label class="check"><input type="checkbox" id="showPreview"> إظهار معاينة صغيرة (اختياري)</label>
+          <p class="muted">الصورة تُحلَّل على هاتفكِ فقط ولا تُحفظ ولا تُرسل. إن رُفض الإذن، المنزلق يكفي.</p>
+          <video id="luxVideo" playsinline muted autoplay></video>
+          <canvas id="luxSample" width="32" height="32" hidden></canvas>
+        </section>
+        <section class="takeaway">
+          <h3>خلاصة التصميم</h3>
+          <p>تحت الشمس تحتاج الخريطة تباينًا عاليًا، وفي الغرفة المعتمة تحتاج ألوانًا مريحة. التطبيق يبدّل الواجهة تلقائيًا حتى لا ترفعي السطوع بيدكِ في كل مرة.</p>
+        </section>
+      </section>
+
+      <section class="screen" data-stage="3">
+        <p class="kicker">المحطة 3 من 5</p>
+        <h2>البوصلة ونظام تحديد المواقع</h2>
+        <section class="howto">
+          <h2>ماذا أفعل الآن؟</h2>
+          <ol>
+            <li>استديري بجسمكِ وهاتفكِ يمينًا ويسارًا في الصف وراقبي إبرة البوصلة وهي تشير للشمال.</li>
+            <li>تفحّصي إحداثيات موقعكِ (<span dir="ltr">GPS</span>) ودقّة التحديد بالأمتار، ثم أجيبي عن سؤال التصميم السريع!</li>
+          </ol>
+        </section>
+        <section class="card compass-wrap">
+          <p class="muted">المثلث الذهبي ثابت = أعلى هاتفكِ. الإبرة الفيروزية تتجه إلى الشمال.</p>
+          <div class="compass" aria-hidden="true">
+            <div class="mark"></div>
+            <div class="rose" id="rose">
+              <div class="needle-n"></div>
+              <div class="needle-s"></div>
+              <span class="rose-n">شمال</span>
+            </div>
+            <div class="hub"></div>
+          </div>
+          <p class="head-read"><span id="headName">شمال</span> · <b id="headDeg" dir="ltr">0°</b></p>
+          <p class="muted">هذا اتجاه أعلى هاتفكِ بالنسبة إلى الشمال.</p>
+        </section>
+        <section id="s3Sim" class="sim" hidden>
+          <div class="sim-badge">
+            <strong>وضع المحاكاة التفاعلي</strong>
+            <span>تم تفعيل البديل لأن هذا الحساس غير متاح أو مرفوض الإذن — وهذا يطبق قاعدة: اسأل النظام أولاً!</span>
+          </div>
+          <label for="compassSlider">تدوير البوصلة</label>
+          <input id="compassSlider" type="range" min="0" max="359" step="1" value="0">
+          <div class="range-scale" dir="ltr"><span>0° شمال</span><span>359°</span></div>
+        </section>
+        <section class="card">
+          <h3>تطبيق توصيل في عمّان</h3>
+          <p class="muted">مثال دراسي: الطلب في الطريق. الإحداثيات تبقى داخل الصفحة ولا تُرسل إلى أي خادم.</p>
+          <div class="kv"><span>خط العرض</span><b id="geoLat">—</b></div>
+          <div class="kv"><span>خط الطول</span><b id="geoLng">—</b></div>
+          <div class="kv"><span>دقة التحديد</span><b id="geoAcc">—</b></div>
+          <div class="kv"><span>إلى نقطة استلام في العبدلي</span><b id="geoDist">—</b></div>
+          <p id="geoNote" class="muted">بعد السماح ستظهر إحداثياتكِ هنا، أو إحداثيات تعليمية لعمّان إن رُفض الإذن.</p>
+          <button type="button" class="btn btn-ghost" id="watchBtn" aria-pressed="false">تشغيل التتبع المستمر بدقة عالية</button>
+          <div id="battWarn" class="warn" hidden>
+            <strong>تحذير البطارية</strong>
+            <p id="battNote">ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّليه أثناء الرحلة فقط.</p>
+            <div class="meter" aria-hidden="true"><span id="battBar"></span></div>
+            <p id="battLabel" class="muted">أثر تقديري على البطارية أثناء التتبع: 0%</p>
+          </div>
+        </section>
+        <section class="card" id="poll">
+          <p class="poll-q">تخيّلي أنكِ تصمّمين تطبيق توصيل طلبات: متى تفعّلين GPS بأعلى دقة؟</p>
+          <button type="button" data-poll="0">طوال الوقت في الخلفية، حتى بدون طلب نشط</button>
+          <button type="button" data-poll="1">فقط أثناء التوصيل النشط، ثم أوقف التتبع</button>
+          <p id="pollFeedback" class="feedback" hidden></p>
+        </section>
+        <section class="takeaway">
+          <h3>خلاصة التصميم</h3>
+          <p>البوصلة وGPS قويان، لكن الدقة العالية المستمرة ثمنها البطارية. التصميم الجيد يسأل: هل أحتاج هذا الحساس الآن؟ ثم يطفئه عند انتهاء المهمة.</p>
+        </section>
+      </section>
+
+      <section class="screen" data-stage="4">
+        <p class="kicker">المحطة 4 من 5</p>
+        <h2>رادار «اسأل النظام أولاً»</h2>
+        <section class="howto">
+          <h2>ماذا أفعل الآن؟</h2>
+          <ol>
+            <li>اضغطي على زر «فحص مواصفات وحواس جهازي الآن».</li>
+            <li>قارني النتيجة مع زميلتكِ! ستكتشفين أن بعض الحواس أساسية في كل هاتف، وبعضها قد يغيب في أجهزة أخرى.</li>
+          </ol>
+        </section>
+        <button type="button" class="btn btn-primary" id="auditBtn">فحص مواصفات وحواس جهازي الآن</button>
+        <p id="auditSummary" class="muted" style="margin-top:10px">الفحص يعرض ما يسمح به هذا المتصفح الآن، لا كتالوج الشركة المصنّعة.</p>
+        <div id="auditMount"></div>
+        <p class="muted">الاهتزاز والموقع قد يكونان داخل الجهاز لكن المتصفح يحجبهما. سفاري مثلًا لا يوفّر واجهة الاهتزاز. لهذا نسأل النظام قبل استخدام الميزة.</p>
+        <section class="takeaway">
+          <h3>خلاصة التصميم</h3>
+          <p>البرمجة الدفاعية تعني فحص القدرة قبل استدعائها. إن غاب الحساس لا ينهار التطبيق، بل يظهر بديل مفهوم.</p>
+          <pre><code>if ('Barometer' in window) {
+  startFloorDetection();
+} else {
+  askUserToPickFloor();
+}</code></pre>
+        </section>
+      </section>
+
+      <section class="screen" data-stage="5">
+        <p class="kicker">التحدي الختامي · 5 من 5</p>
+        <h2>تحدّي دراسة الحالة الختامي</h2>
+        <p>أنتِ الآن مصمّمة تطبيق «رحلات وتوصيل ذكي».</p>
+        <section class="howto">
+          <h2>ماذا أفعل الآن؟</h2>
+          <ol>
+            <li>اقرئي كل موقف كما لو أنكِ تصمّمين التطبيق.</li>
+            <li>اختاري إجابة واحدة. سيظهر التفسير فورًا.</li>
+            <li>بعد المواقف الثلاثة تظهر شهادة «خبيرة حواس التطبيقات — A3.1».</li>
+          </ol>
+        </section>
+        <p id="quizStatus" class="muted">أجبتِ 0 من 3</p>
+        <div id="quizMount"></div>
+        <section id="cert" class="cert" hidden>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <div class="medal">A3.1</div>
+          <h2>خبيرة حواس التطبيقات — A3.1</h2>
+          <p id="certMsg"></p>
+          <div class="cert-grid">
+            <div><span>نتيجتكِ</span><b id="certScore">0 / 3</b></div>
+            <div><span>حواس جاهزة على جهازكِ</span><b id="certSensors">0</b></div>
+          </div>
+          <div id="certChips" class="chips"></div>
+          <p class="muted">التطبيق الذكي يستخدم الحساس المناسب في اللحظة المناسبة، ويسأل النظام قبل أن يعتمد عليه.</p>
+          <button type="button" class="btn btn-ghost" id="retryQuizBtn">أعيدي أسئلة التحدي</button>
+          <button type="button" class="btn btn-primary" id="restartBtn">إعادة التجربة</button>
+        </section>
+      </section>
+      <p class="foot">BTEC Information Technology · A3.1 · وظائف الجهاز حواس التطبيق</p>
+    </main>
+  </div>
+  <div class="dock" id="dock" hidden>
+    <button type="button" class="btn btn-ghost" id="backBtn">السابق</button>
+    <button type="button" class="btn btn-primary" id="nextBtn">التالي</button>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="banner">فعّلي JavaScript في المتصفح لتشغيل المختبر.</p></noscript>
+  <script>
+  (function () {
+    "use strict";
+
+    var QUIZ = [
+      {
+        q: "المستخدمة تمشي تحت شمس عصر قوية وتنظر إلى خريطة التوصيل. أي حساس يحل مشكلة وضوح الشاشة؟",
+        options: [
+          { t: "حساس الضوء (LUX) — يبدّل الخريطة إلى وضع نهاري عالي التباين", ok: true },
+          { t: "الميكروفون — يرفع صوت التعليمات", ok: false },
+          { t: "البصمة — تقفل الشاشة لحمايتها من الشمس", ok: false }
+        ],
+        why: "شمس العصر ترفع الإضاءة المحيطة. حساس LUX ينقل الخريطة إلى تباين عالٍ: نص داكن وخلفية فاتحة، فتبقى الشوارع واضحة."
+      },
+      {
+        q: "تريد إلغاء طلب بالخطأ بهزّة سريعة، أو عدّ خطواتها حتى نقطة الاستلام. أي حساس تستخدمين؟",
+        options: [
+          { t: "نظام GPS وحده", ok: false },
+          { t: "مقياس التسارع (Accelerometer)", ok: true },
+          { t: "حساس الحرارة", ok: false }
+        ],
+        why: "مقياس التسارع يقرأ تغيّر الحركة. الهزّة القوية تصبح إشارة إلغاء، والقمم المتكررة تُعدّ خطوات حتى نقطة الاستلام."
+      },
+      {
+        q: "أضاف المطوّر معرفة طابق المبنى بمقياس الضغط (Barometer) دون أن يفحص وجوده. ماذا يحدث على هاتف اقتصادي لا يملك هذا الحساس؟",
+        options: [
+          { t: "يشتري النظام الحساس تلقائيًا", ok: false },
+          { t: "تتحسن البطارية لأن الحساس خفيف", ok: false },
+          { t: "يتعطل التطبيق أو تفشل الميزة لأن المطوّر لم يسأل النظام أولاً", ok: true }
+        ],
+        why: "مقياس الضغط غير موجود في كل الأجهزة. استدعاؤه دون فحص if ('Barometer' in window) يفشل على الهواتف الاقتصادية. القاعدة: اسأل النظام أولًا، ثم وفّري بديلًا مثل اختيار الطابق يدويًا."
+      }
+    ];
+
+    var ACT = {
+      still: "ساكن · Stationary",
+      walk: "مشي · Walking",
+      run: "ركض · Running",
+      shake: "هزّ عنيف! · Shake Detected"
+    };
+
+    var state = {
+      stage: 0,
+      muted: false,
+      actx: null,
+      perms: { motion: "idle", orientation: "idle", geo: "idle", light: "idle" },
+      motionLive: false,
+      orientationLive: false,
+      luxLive: false,
+      lightChecked: false,
+      lightSensor: null,
+      fallbackReady: false,
+      steps: 0,
+      lastSignal: 0,
+      lastStepAt: 0,
+      shakeAt: 0,
+      lastPaint: 0,
+      activity: "still",
+      sigHist: [],
+      spark: [],
+      color: "#22d3ee",
+      drawing: false,
+      lastPt: null,
+      lux: 320,
+      luxPinned: false,
+      luxSource: "slider",
+      cameraOn: false,
+      camFrame: 0,
+      lastCamSample: 0,
+      heading: 0,
+      compassRot: 0,
+      compassInit: false,
+      geo: null,
+      watchId: null,
+      tracking: false,
+      batt: 8,
+      battTimer: null,
+      quiz: [null, null, null],
+      poll: null,
+      audit: null,
+      auditPromise: null,
+      certShown: false,
+      sensorsOn: false
+    };
+
+    var drawCtx = null;
+    var toastTimer = 0;
+
+    function $(id) { return document.getElementById(id); }
+
+    function hypot(x, y, z) { return Math.sqrt(x * x + y * y + z * z); }
+
+    function audio() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        if (!state.actx) state.actx = new AC();
+        if (state.actx.state === "suspended") state.actx.resume();
+        return state.actx;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function unlockAudio() { audio(); }
+
+    function tone(ctx, freq, t, dur, gainVal) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(gainVal, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+    }
+
+    function playOk() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      tone(ctx, 660, ctx.currentTime, 0.12, 0.05);
+    }
+
+    function playBad() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      tone(ctx, 196, ctx.currentTime, 0.18, 0.05);
+    }
+
+    function playChime() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      var t = ctx.currentTime;
+      tone(ctx, 523.25, t, 0.18, 0.07);
+      tone(ctx, 659.25, t + 0.1, 0.22, 0.06);
+      tone(ctx, 783.99, t + 0.2, 0.32, 0.05);
+    }
+
+    function playSuccess() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      var t = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, i) {
+        tone(ctx, freq, t + i * 0.12, 0.28, 0.06);
+      });
+    }
+
+    function playWhoosh() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      var dur = 0.42;
+      var n = Math.floor(ctx.sampleRate * dur);
+      var buffer = ctx.createBuffer(1, n, ctx.sampleRate);
+      var data = buffer.getChannelData(0);
+      var i;
+      for (i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var src = ctx.createBufferSource();
+      src.buffer = buffer;
+      var filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.value = 0.7;
+      filter.frequency.setValueAtTime(1400, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + dur);
+      var gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+    }
+
+    function buzz(pattern) {
+      if (!navigator.vibrate) return;
+      try { navigator.vibrate(pattern); } catch (err) {}
+    }
+
+    function toast(msg) {
+      var el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3800);
+    }
+
+    function paintActivity() {
+      var el = $("activityBadge");
+      el.className = "badge-act is-" + state.activity;
+      el.textContent = ACT[state.activity] || ACT.still;
+    }
+
+    function drawSpark() {
+      var root = $("spark");
+      var i;
+      if (root.childElementCount !== 32) {
+        root.replaceChildren();
+        for (i = 0; i < 32; i++) root.appendChild(document.createElement("i"));
+      }
+      var kids = root.children;
+      var data = state.spark;
+      for (i = 0; i < 32; i++) {
+        var v = data[data.length - 32 + i] || 0;
+        kids[i].style.height = Math.max(6, (v / 20) * 100) + "%";
+      }
+    }
+
+    function paintMotion(sample) {
+      $("magLabel").textContent = sample.sim ? "قوة الحركة المحاكاة" : "a (m/s²)";
+      $("magValue").textContent = sample.total.toFixed(2);
+      $("axes").textContent = "x " + sample.x.toFixed(2) + "   y " + sample.y.toFixed(2) + "   z " + sample.z.toFixed(2);
+      $("formula").textContent = "a = √(x² + y² + z²) = " + sample.total.toFixed(2);
+      $("stepCount").textContent = String(state.steps);
+      $("magNote").textContent = sample.sim
+        ? "في المحاكاة نعرض قوة الحركة مباشرة حتى تجرّبي السكون والمشي والركض والهزّ."
+        : "القراءة الكلية تبقى قرب 9.8 بسبب الجاذبية عند السكون. المشي والركض والهزّ تُحسب من التغيّر فوق الجاذبية.";
+      state.spark.push(Math.max(0, Math.min(20, sample.signal)));
+      if (state.spark.length > 32) state.spark.shift();
+      drawSpark();
+      paintActivity();
+    }
+
+    function triggerShake(force) {
+      var now = performance.now();
+      if (!force && now - state.shakeAt < 1100) return;
+      if (force && now - state.shakeAt < 350) return;
+      state.shakeAt = now;
+      state.activity = "shake";
+      paintActivity();
+      clearCanvas();
+      var pad = $("pad");
+      pad.classList.remove("flash");
+      void pad.offsetWidth;
+      pad.classList.add("flash");
+      playWhoosh();
+      buzz([20, 40, 20]);
+      toast("تم المسح بالهزّ! الحساس نفسه يعدّ خطواتك في تطبيقات الصحة.");
+    }
+
+    function detectActivityAndSteps(signal, now, instant) {
+      var prev = state.lastSignal;
+      if (signal >= 15 && prev < 15) triggerShake(false);
+      if (signal > 1.15 && signal < 12 && prev <= 1.15 && now - state.lastStepAt > 320) {
+        state.steps += 1;
+        state.lastStepAt = now;
+        $("stepCount").textContent = String(state.steps);
+      }
+      state.lastSignal = signal;
+      state.sigHist.push(signal);
+      if (state.sigHist.length > 8) state.sigHist.shift();
+      var max = Math.max.apply(null, state.sigHist);
+      var avg = state.sigHist.reduce(function (sum, v) { return sum + v; }, 0) / state.sigHist.length;
+      var activity = "still";
+      if (max >= 15) activity = "shake";
+      else if (avg >= 4.2 || max >= 7.5) activity = "run";
+      else if (avg >= 0.95 || max >= 1.8) activity = "walk";
+      if (!instant && activity !== "shake" && now - state.shakeAt < 1400) activity = "shake";
+      state.activity = activity;
+    }
+
+    function onMotion(event) {
+      var g = event.accelerationIncludingGravity;
+      var a = event.acceleration;
+      var x = null;
+      var y = null;
+      var z = null;
+      var total = null;
+      var linear = null;
+      if (g && typeof g.x === "number" && typeof g.y === "number" && typeof g.z === "number") {
+        var mag = hypot(g.x, g.y, g.z);
+        if (mag > 1) {
+          x = g.x;
+          y = g.y;
+          z = g.z;
+          total = mag;
+        }
+      }
+      if (a && typeof a.x === "number" && typeof a.y === "number" && typeof a.z === "number") {
+        var lin = hypot(a.x, a.y, a.z);
+        if (a.x !== 0 || a.y !== 0 || a.z !== 0) {
+          linear = lin;
+          if (x === null) {
+            x = a.x;
+            y = a.y;
+            z = a.z;
+            total = lin;
+          }
+        }
+      }
+      if (total === null) return;
+      var signal = linear !== null ? linear : Math.abs(total - 9.80665);
+      if (!state.motionLive) {
+        state.motionLive = true;
+        updateFallbacks();
+        renderPermBadges();
+      }
+      var now = performance.now();
+      detectActivityAndSteps(signal, now);
+      if (now - state.lastPaint > 100) {
+        state.lastPaint = now;
+        paintMotion({ x: x, y: y, z: z, total: total, signal: signal, sim: false });
+      }
+    }
+
+    function cardinal(deg) {
+      var names = ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"];
+      var i = Math.round(deg / 45) % 8;
+      return names[(i + 8) % 8];
+    }
+
+    function setHeading(deg) {
+      deg = ((deg % 360) + 360) % 360;
+      state.heading = deg;
+      var desired = -deg;
+      if (!state.compassInit) {
+        state.compassRot = desired;
+        state.compassInit = true;
+      } else {
+        var norm = function (a) { return ((a % 360) + 360) % 360; };
+        var d = norm(desired) - norm(state.compassRot);
+        if (d > 180) d -= 360;
+        if (d < -180) d += 360;
+        state.compassRot += d;
+      }
+      $("rose").style.transform = "rotate(" + state.compassRot.toFixed(2) + "deg)";
+      $("headDeg").textContent = Math.round(deg) + "°";
+      $("headName").textContent = cardinal(deg);
+      var slider = $("compassSlider");
+      if (slider && document.activeElement !== slider) slider.value = String(Math.round(deg));
+    }
+
+    function onOrient(event) {
+      var heading = null;
+      if (typeof event.webkitCompassHeading === "number" && !isNaN(event.webkitCompassHeading)) {
+        heading = event.webkitCompassHeading;
+      } else if ((event.absolute === true || event.type === "deviceorientationabsolute") && typeof event.alpha === "number" && !isNaN(event.alpha)) {
+        heading = (360 - event.alpha) % 360;
+      } else {
+        return;
+      }
+      if (!state.orientationLive) {
+        state.orientationLive = true;
+        updateFallbacks();
+        renderPermBadges();
+      }
+      setHeading(heading);
+    }
+
+    function attachSensors() {
+      if (state.sensorsOn) return;
+      state.sensorsOn = true;
+      window.addEventListener("devicemotion", onMotion);
+      window.addEventListener("deviceorientation", onOrient);
+      window.addEventListener("deviceorientationabsolute", onOrient);
+      setTimeout(function () {
+        state.fallbackReady = true;
+        updateFallbacks();
+        renderPermBadges();
+      }, 2600);
+    }
+
+    function updateFallbacks() {
+      var motionFailed = state.perms.motion === "denied" || state.perms.motion === "unsupported";
+      var showMotionSim = !state.motionLive && (motionFailed || (state.fallbackReady && state.perms.motion !== "idle"));
+      $("s1Sim").hidden = !showMotionSim;
+      var showWait = state.stage === 1 && !state.motionLive && !showMotionSim && state.perms.motion !== "idle";
+      $("s1Wait").hidden = !showWait;
+      var oriFailed = state.perms.orientation === "denied" || state.perms.orientation === "unsupported";
+      var showOri = !state.orientationLive && (oriFailed || (state.fallbackReady && state.perms.orientation !== "idle"));
+      $("s3Sim").hidden = !showOri;
+    }
+
+    function setBadge(id, kind, text) {
+      var el = $(id);
+      el.className = "pbadge " + kind;
+      el.textContent = text;
+    }
+
+    function renderPermBadges() {
+      var m = state.perms.motion;
+      if (state.motionLive) setBadge("badgeMotion", "ok", "الحركة: تعمل الآن");
+      else if (m === "denied") setBadge("badgeMotion", "bad", "الحركة: مرفوضة — محاكاة");
+      else if (m === "unsupported") setBadge("badgeMotion", "bad", "الحركة: غير مدعومة — محاكاة");
+      else if ((m === "granted" || m === "promptless") && state.fallbackReady) setBadge("badgeMotion", "bad", "الحركة: لا قراءة — محاكاة");
+      else if (m === "granted" || m === "promptless") setBadge("badgeMotion", "wait", "الحركة: بانتظار القراءة");
+      else setBadge("badgeMotion", "wait", "الحركة: بانتظار الإذن");
+
+      var o = state.perms.orientation;
+      if (state.orientationLive) setBadge("badgeOrient", "ok", "الاتجاه: يعمل الآن");
+      else if (o === "denied") setBadge("badgeOrient", "bad", "الاتجاه: مرفوض — محاكاة");
+      else if (o === "unsupported") setBadge("badgeOrient", "bad", "الاتجاه: غير مدعوم — محاكاة");
+      else if ((o === "granted" || o === "promptless") && state.fallbackReady) setBadge("badgeOrient", "bad", "الاتجاه: لا قراءة — محاكاة");
+      else if (o === "granted" || o === "promptless") setBadge("badgeOrient", "wait", "الاتجاه: بانتظار القراءة");
+      else setBadge("badgeOrient", "wait", "الاتجاه: بانتظار الإذن");
+
+      var g = state.perms.geo;
+      if (g === "granted") setBadge("badgeGeo", "ok", "الموقع: مسموح");
+      else if (g === "denied") setBadge("badgeGeo", "bad", "الموقع: مرفوض — محاكاة عمّان");
+      else if (g === "unsupported") setBadge("badgeGeo", "bad", "الموقع: غير مدعوم — محاكاة");
+      else if (g === "pending") setBadge("badgeGeo", "wait", "الموقع: جارٍ الطلب…");
+      else setBadge("badgeGeo", "wait", "الموقع: بانتظار الإذن");
+    }
+
+    function ammanSim() {
+      return { lat: 31.9539, lng: 35.9106, acc: 30, sim: true };
+    }
+
+    function haversine(lat1, lon1, lat2, lon2) {
+      var R = 6371000;
+      var toR = function (d) { return d * Math.PI / 180; };
+      var dLat = toR(lat2 - lat1);
+      var dLon = toR(lon2 - lon1);
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toR(lat1)) * Math.cos(toR(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function formatDist(m) {
+      if (m < 1000) return Math.round(m) + " م";
+      return (m / 1000).toFixed(1) + " كم";
+    }
+
+    function renderGeo() {
+      var g = state.geo;
+      if (!g && state.perms.geo === "pending") {
+        $("geoLat").textContent = "…";
+        $("geoLng").textContent = "…";
+        $("geoAcc").textContent = "…";
+        $("geoDist").textContent = "…";
+        $("geoNote").textContent = "نطلب موقعكِ من النظام… إن قبلتِ الإذن ستظهر أرقام حقيقية وتبقى داخل الصفحة.";
+        return;
+      }
+      var data = g || ammanSim();
+      $("geoLat").textContent = data.lat.toFixed(5);
+      $("geoLng").textContent = data.lng.toFixed(5);
+      $("geoAcc").textContent = "± " + Math.round(data.acc) + " متر";
+      $("geoDist").textContent = formatDist(haversine(data.lat, data.lng, 31.9632, 35.91));
+      if (data.sim) {
+        $("geoNote").textContent = "هذه إحداثيات تعليمية لوسط عمّان (محاكاة) لأن الموقع غير متاح أو مرفوض — ليست موقعكِ الحقيقي. البيانات لا تُرسل إلى أي خادم.";
+      } else {
+        var extra = "قراءة حقيقية من جهازكِ. لا نرسلها إلى أي خادم؛ تبقى داخل الصفحة.";
+        if (data.acc > 100) extra += " الدقة أضعف من 100 متر، قرّبي الهاتف من النافذة إن أمكن.";
+        $("geoNote").textContent = extra;
+      }
+    }
+
+    function requestGeo() {
+      if (!navigator.geolocation || !window.isSecureContext) {
+        state.perms.geo = navigator.geolocation ? "denied" : "unsupported";
+        state.geo = ammanSim();
+        renderPermBadges();
+        renderGeo();
+        return;
+      }
+      state.perms.geo = "pending";
+      renderPermBadges();
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        state.geo = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          acc: pos.coords.accuracy || 0,
+          sim: false
+        };
+        state.perms.geo = "granted";
+        renderPermBadges();
+        renderGeo();
+      }, function () {
+        state.perms.geo = "denied";
+        state.geo = ammanSim();
+        renderPermBadges();
+        renderGeo();
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
+    }
+
+    function stopBatt() {
+      clearInterval(state.battTimer);
+      state.battTimer = null;
+    }
+
+    function startBatt() {
+      stopBatt();
+      if (!state.batt || state.batt < 8) state.batt = 8;
+      var tick = function () {
+        state.batt = Math.min(100, state.batt + 3);
+        $("battBar").style.width = state.batt + "%";
+        $("battLabel").textContent = "أثر تقديري على البطارية أثناء التتبع: " + state.batt + "%";
+      };
+      tick();
+      state.battTimer = setInterval(tick, 800);
+    }
+
+    function stopTracking() {
+      state.tracking = false;
+      if (state.watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(state.watchId);
+      state.watchId = null;
+      stopBatt();
+      var btn = $("watchBtn");
+      btn.textContent = "تشغيل التتبع المستمر بدقة عالية";
+      btn.setAttribute("aria-pressed", "false");
+    }
+
+    function toggleWatch() {
+      if (state.tracking) {
+        stopTracking();
+        $("battNote").textContent = "تم إيقاف التتبع المستمر. هكذا تحمين البطارية بعد انتهاء الطلب.";
+        return;
+      }
+      state.tracking = true;
+      $("battWarn").hidden = false;
+      $("watchBtn").textContent = "إيقاف التتبع المستمر";
+      $("watchBtn").setAttribute("aria-pressed", "true");
+      $("battNote").textContent = "التتبع العالي الدقة يعمل. تركه مستمرًا بعد التسليم يستنزف البطارية.";
+      startBatt();
+      var canWatch = window.isSecureContext && navigator.geolocation && state.perms.geo === "granted";
+      if (!canWatch) {
+        toast("الموقع الحي غير متاح، لذا هذا الشريط يحاكي أثر البطارية حتى يتضح الفرق.");
+        return;
+      }
+      state.watchId = navigator.geolocation.watchPosition(function (pos) {
+        state.geo = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          acc: pos.coords.accuracy || 0,
+          sim: false
+        };
+        renderGeo();
+      }, function () {}, { enableHighAccuracy: true, maximumAge: 2000, timeout: 12000 });
+    }
+
+    function begin() {
+      unlockAudio();
+      var btn = $("startBtn");
+      btn.disabled = true;
+      $("permPanel").hidden = false;
+      $("enterBtn").hidden = false;
+      var tasks = [];
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        tasks.push(DeviceMotionEvent.requestPermission().then(function (result) {
+          state.perms.motion = result === "granted" ? "granted" : "denied";
+        }).catch(function () { state.perms.motion = "denied"; }));
+      } else if (typeof DeviceMotionEvent !== "undefined") {
+        state.perms.motion = "promptless";
+      } else {
+        state.perms.motion = "unsupported";
+      }
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        tasks.push(DeviceOrientationEvent.requestPermission().then(function (result) {
+          state.perms.orientation = result === "granted" ? "granted" : "denied";
+        }).catch(function () { state.perms.orientation = "denied"; }));
+      } else if (typeof DeviceOrientationEvent !== "undefined") {
+        state.perms.orientation = "promptless";
+      } else {
+        state.perms.orientation = "unsupported";
+      }
+      if (state.perms.geo !== "granted") requestGeo();
+      attachSensors();
+      renderPermBadges();
+      updateFallbacks();
+      Promise.all(tasks).then(function () {
+        renderPermBadges();
+        updateFallbacks();
+        btn.disabled = false;
+        btn.textContent = "إعادة طلب الإذن";
+      });
+    }
+
+    function renderProgress(stage, complete) {
+      document.querySelectorAll("#steps li").forEach(function (li) {
+        var s = Number(li.dataset.step);
+        li.classList.toggle("is-done", s < stage || (complete && s === stage));
+        li.classList.toggle("is-current", s === stage && !complete);
+      });
+      var pct = stage === 0 ? 0 : (complete ? 100 : (stage / 5) * 100);
+      $("barFill").style.width = pct + "%";
+      $("progress").hidden = stage === 0;
+      $("progressLabel").textContent = stage === 0 ? "شاشة البداية" : ("المحطة " + stage + " من 5" + (complete ? " — اكتمل التحدي" : ""));
+    }
+
+    function updateDock() {
+      var stage = state.stage;
+      $("dock").hidden = stage === 0;
+      document.body.classList.toggle("lab", stage > 0);
+      $("backBtn").textContent = stage <= 1 ? "البداية" : "السابق";
+      $("nextBtn").hidden = stage >= 5;
+      $("nextBtn").textContent = stage === 4 ? "إلى التحدي" : "التالي";
+    }
+
+    function goTo(n) {
+      state.stage = n;
+      document.querySelectorAll(".screen").forEach(function (el) {
+        el.classList.toggle("active", Number(el.dataset.stage) === n);
+      });
+      renderProgress(n, state.certShown && n === 5);
+      updateDock();
+      if (n !== 2) stopCamera();
+      if (n === 2) startLight();
+      if (n === 3) renderGeo();
+      if (n === 1) {
+        var screen = document.querySelector('[data-stage="1"]');
+        void screen.offsetHeight;
+        fitCanvas();
+        requestAnimationFrame(fitCanvas);
+      }
+      updateFallbacks();
+      window.scrollTo(0, 0);
+    }
+
+    function getCtx() {
+      if (!drawCtx) drawCtx = $("draw").getContext("2d");
+      return drawCtx;
+    }
+
+    function fitCanvas() {
+      var canvas = $("draw");
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.round(rect.width * dpr));
+      var h = Math.max(1, Math.round(rect.height * dpr));
+      var ctx = getCtx();
+      if (canvas.width === w && canvas.height === h) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return;
+      }
+      var prev = document.createElement("canvas");
+      prev.width = canvas.width;
+      prev.height = canvas.height;
+      if (canvas.width && canvas.height) prev.getContext("2d").drawImage(canvas, 0, 0);
+      canvas.width = w;
+      canvas.height = h;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (prev.width && prev.height) ctx.drawImage(prev, 0, 0, w, h);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function clearCanvas() {
+      var canvas = $("draw");
+      var ctx = getCtx();
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      $("pad").classList.remove("has-ink");
+    }
+
+    function pointFrom(e) {
+      var r = $("draw").getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function stamp(p) {
+      var ctx = getCtx();
+      ctx.fillStyle = state.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function strokeTo(p) {
+      var ctx = getCtx();
+      ctx.strokeStyle = state.color;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(state.lastPt.x, state.lastPt.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      state.lastPt = p;
+    }
+
+    function onDown(e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if ($("draw").setPointerCapture) {
+        try { $("draw").setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      state.drawing = true;
+      state.lastPt = pointFrom(e);
+      $("pad").classList.add("has-ink");
+      stamp(state.lastPt);
+    }
+
+    function onMove(e) {
+      if (!state.drawing) return;
+      strokeTo(pointFrom(e));
+    }
+
+    function onUp() { state.drawing = false; }
+
+    function simulateShake() {
+      triggerShake(true);
+      state.lastSignal = 22;
+      state.sigHist = [22, 22, 22];
+      state.activity = "shake";
+      $("simSlider").value = "22";
+      paintMotion({ x: 16, y: 10, z: 8, total: 22, signal: 22, sim: true });
+    }
+
+    function updateLightBadge() {
+      $("s2SimBadge").hidden = !(state.lightChecked && !state.luxLive);
+    }
+
+    function applyLux(value, source) {
+      var lux = Math.max(0, Math.min(1000, Math.round(Number(value) || 0)));
+      state.lux = lux;
+      state.luxSource = source;
+      var slider = $("luxSlider");
+      if (document.activeElement !== slider) slider.value = String(lux);
+      $("luxValue").textContent = String(lux);
+      var night = lux < 80;
+      var card = $("adaptive");
+      card.classList.toggle("is-night", night);
+      card.classList.toggle("is-day", !night);
+      $("adMode").textContent = night ? "الوضع الليلي المريح" : "الوضع النهاري عالي التباين";
+      $("adLux").textContent = lux + (source === "camera" ? " LUX تقديري" : " LUX");
+      $("adCaption").textContent = night
+        ? "نص فاتح وخلفية داكنة حتى ترتاح العين في الغرفة المعتمة."
+        : "نص داكن عريض وخلفية فاتحة حتى تُقرأ الخريطة تحت الشمس.";
+      var srcMap = {
+        sensor: "المصدر: حساس الضوء الحقيقي في الجهاز",
+        camera: "المصدر: تقدير من الكاميرا الأمامية (محليًا، دون حفظ الصورة)",
+        slider: "المصدر: منزلق المحاكاة — جرّبي غرفة مظلمة ثم شمسًا ساطعة"
+      };
+      $("luxSource").textContent = srcMap[source] || srcMap.slider;
+      updateLightBadge();
+    }
+
+    function startLight() {
+      if (state.lightChecked) {
+        updateLightBadge();
+        return;
+      }
+      state.lightChecked = true;
+      if (typeof AmbientLightSensor === "undefined") {
+        state.perms.light = "unsupported";
+        updateLightBadge();
+        return;
+      }
+      try {
+        var sensor = new AmbientLightSensor({ frequency: 2 });
+        sensor.addEventListener("reading", function () {
+          state.luxLive = true;
+          state.perms.light = "granted";
+          if (!state.luxPinned) applyLux(sensor.illuminance, "sensor");
+          updateLightBadge();
+        });
+        sensor.addEventListener("error", function () {
+          state.luxLive = false;
+          state.perms.light = "denied";
+          updateLightBadge();
+        });
+        sensor.start();
+        state.lightSensor = sensor;
+        setTimeout(function () {
+          if (!state.luxLive) updateLightBadge();
+        }, 1500);
+      } catch (err) {
+        state.perms.light = "unsupported";
+        updateLightBadge();
+      }
+    }
+
+    function setCamButton(on) {
+      $("camBtn").textContent = on ? "إيقاف الكاميرا" : "استخدام الكاميرا الأمامية لقياس إضاءة الغرفة";
+      $("camBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    }
+
+    function sampleFrame() {
+      var video = $("luxVideo");
+      if (video.readyState < 2 || !video.videoWidth) return;
+      var canvas = $("luxSample");
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(video, 0, 0, 32, 32);
+      var data;
+      try { data = ctx.getImageData(0, 0, 32, 32).data; } catch (err) { return; }
+      var sum = 0;
+      var i;
+      for (i = 0; i < data.length; i += 4) {
+        sum += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+      }
+      var avg = sum / (data.length / 4);
+      var luxEst = Math.round(Math.pow(avg / 255, 1.6) * 1000);
+      if (!state.luxPinned) applyLux(luxEst, "camera");
+    }
+
+    function sampleLoop(t) {
+      if (!state.cameraOn) return;
+      if (!state.lastCamSample || t - state.lastCamSample > 200) {
+        state.lastCamSample = t;
+        sampleFrame();
+      }
+      state.camFrame = requestAnimationFrame(sampleLoop);
+    }
+
+    function stopCamera() {
+      state.cameraOn = false;
+      if (state.camFrame) cancelAnimationFrame(state.camFrame);
+      var video = $("luxVideo");
+      var stream = video.srcObject;
+      if (stream && stream.getTracks) stream.getTracks().forEach(function (track) { track.stop(); });
+      video.srcObject = null;
+      video.classList.remove("is-visible");
+      setCamButton(false);
+    }
+
+    function toggleCamera() {
+      if (state.cameraOn) {
+        stopCamera();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast("الكاميرا غير متاحة في هذا المتصفح. منزلق الإضاءة يكفي لإكمال الدرس.");
+        $("s2SimBadge").hidden = false;
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: "user", width: { ideal: 160 }, height: { ideal: 120 } }
+      }).then(function (stream) {
+        var video = $("luxVideo");
+        video.srcObject = stream;
+        return video.play().then(function () {
+          state.cameraOn = true;
+          state.luxPinned = false;
+          video.classList.toggle("is-visible", $("showPreview").checked);
+          setCamButton(true);
+          state.camFrame = requestAnimationFrame(sampleLoop);
+        });
+      }).catch(function () {
+        toast("لم نحصل على إذن الكاميرا. استخدمي المنزلق — وهذا يطبّق قاعدة: اسأل النظام أولًا.");
+        $("s2SimBadge").hidden = false;
+      });
+    }
+
+    function enumerateSafe() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return Promise.resolve([]);
+      return navigator.mediaDevices.enumerateDevices().catch(function () { return []; });
+    }
+
+    function checkBio() {
+      try {
+        if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
+        return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
+      } catch (err) {
+        return Promise.resolve(false);
+      }
+    }
+
+    function checkBaro() {
+      return new Promise(function (resolve) {
+        if (!("Barometer" in window)) { resolve(false); return; }
+        var sensor;
+        try { sensor = new Barometer({ frequency: 1 }); } catch (err) { resolve(false); return; }
+        var done = false;
+        var finish = function (ok) {
+          if (done) return;
+          done = true;
+          try { sensor.stop(); } catch (e) {}
+          resolve(ok);
+        };
+        var timer = setTimeout(function () { finish(false); }, 1200);
+        sensor.addEventListener("reading", function () { clearTimeout(timer); finish(true); });
+        sensor.addEventListener("error", function () { clearTimeout(timer); finish(false); });
+        try { sensor.start(); } catch (err) { clearTimeout(timer); finish(false); }
+      });
+    }
+
+    function renderAudit(list) {
+      var mount = $("auditMount");
+      mount.replaceChildren();
+      var groups = [
+        { id: "core", title: "موجودة في كل هاتف حديث تقريبًا" },
+        { id: "ask", title: "حواس يجب سؤال النظام عنها أولاً (قد تغيب أو تُحجب)" }
+      ];
+      groups.forEach(function (g) {
+        var h = document.createElement("h3");
+        h.textContent = g.title;
+        mount.appendChild(h);
+        list.filter(function (item) { return item.group === g.id; }).forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "audit-row";
+          var name = document.createElement("div");
+          name.className = "audit-name";
+          var ar = document.createElement("strong");
+          ar.textContent = item.name;
+          var en = document.createElement("small");
+          en.textContent = item.en;
+          name.appendChild(ar);
+          name.appendChild(en);
+          var pill = document.createElement("span");
+          pill.className = "pill " + (item.pending ? "wait" : item.ok ? "ok" : "bad");
+          pill.textContent = item.pending ? "… جارٍ الفحص" : item.ok ? "✅ متاح وجاهز" : "⚠️ غير مدعوم / يحتاج بديل";
+          row.appendChild(name);
+          row.appendChild(pill);
+          mount.appendChild(row);
+        });
+      });
+      var okCount = list.filter(function (item) { return item.ok; }).length;
+      var pending = list.some(function (item) { return item.pending; });
+      $("auditSummary").textContent = "النتيجة الآن: " + okCount + " متاحة من " + list.length + (pending ? " (بعض الفحوص ما زالت تعمل)" : "") + ". قارني الجدول مع زميلتكِ.";
+    }
+
+    function buildItems(devices) {
+      var media = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext;
+      var micOk;
+      var camOk;
+      if (devices.length) {
+        micOk = devices.some(function (d) { return d.kind === "audioinput"; });
+        camOk = devices.some(function (d) { return d.kind === "videoinput"; });
+      } else {
+        micOk = media;
+        camOk = media;
+      }
+      return [
+        { id: "touch", group: "core", name: "شاشة اللمس", en: "Touch", ok: navigator.maxTouchPoints > 0 || ("ontouchstart" in window) },
+        { id: "mic", group: "core", name: "الميكروفون", en: "Microphone", ok: micOk },
+        { id: "cam", group: "core", name: "الكاميرا", en: "Camera", ok: camOk },
+        { id: "audio", group: "core", name: "السماعة", en: "Audio", ok: !!(window.AudioContext || window.webkitAudioContext) },
+        { id: "vib", group: "core", name: "الاهتزاز", en: "Vibration", ok: typeof navigator.vibrate === "function" },
+        { id: "acc", group: "ask", name: "مقياس التسارع", en: "Accelerometer", ok: !!state.motionLive },
+        { id: "gyro", group: "ask", name: "الجيروسكوب/الاتجاه", en: "Gyroscope", ok: !!state.orientationLive },
+        { id: "gps", group: "ask", name: "الموقع", en: "GPS", ok: state.perms.geo === "granted" && !!(state.geo && !state.geo.sim) },
+        { id: "baro", group: "ask", name: "مقياس الضغط الجوي", en: "Barometer", ok: false, pending: true },
+        { id: "bio", group: "ask", name: "البصمة/المصادقة الحيوية", en: "WebAuthn / Biometrics", ok: false, pending: true },
+        { id: "temp", group: "ask", name: "حساس الحرارة", en: "Ambient Temperature", ok: typeof AmbientTemperatureSensor !== "undefined" }
+      ];
+    }
+
+    function freshen(items) {
+      items.forEach(function (item) {
+        if (item.id === "acc") item.ok = !!state.motionLive;
+        if (item.id === "gyro") item.ok = !!state.orientationLive;
+        if (item.id === "gps") item.ok = state.perms.geo === "granted" && !!(state.geo && !state.geo.sim);
+      });
+      renderAudit(items);
+      return items;
+    }
+
+    function doAudit() {
+      var btn = $("auditBtn");
+      btn.disabled = true;
+      btn.textContent = "جارٍ فحص جهازكِ…";
+      return enumerateSafe().then(function (devices) {
+        var items = buildItems(devices);
+        state.audit = items;
+        renderAudit(items);
+        return Promise.all([checkBio(), checkBaro()]).then(function (pair) {
+          items.forEach(function (item) {
+            if (item.id === "bio") { item.ok = pair[0]; item.pending = false; }
+            if (item.id === "baro") { item.ok = pair[1]; item.pending = false; }
+          });
+          state.audit = items;
+          renderAudit(items);
+          return items;
+        });
+      }).catch(function () {
+        toast("تعذّر إكمال الفحص. أعيدي المحاولة.");
+        return state.audit || [];
+      }).then(function (items) {
+        btn.disabled = false;
+        btn.textContent = "أعيدي الفحص";
+        return items;
+      });
+    }
+
+    function runAudit() {
+      if (state.auditPromise) return state.auditPromise;
+      state.auditPromise = doAudit().then(function (items) {
+        state.auditPromise = null;
+        return items;
+      }, function (err) {
+        state.auditPromise = null;
+        throw err;
+      });
+      return state.auditPromise;
+    }
+
+    function renderQuiz() {
+      var root = $("quizMount");
+      root.replaceChildren();
+      QUIZ.forEach(function (item, qi) {
+        var card = document.createElement("article");
+        card.className = "qcard";
+        var h = document.createElement("h3");
+        h.textContent = "موقف " + (qi + 1);
+        var p = document.createElement("p");
+        p.textContent = item.q;
+        card.appendChild(h);
+        card.appendChild(p);
+        item.options.forEach(function (op, oi) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.dataset.quiz = String(qi);
+          b.dataset.opt = String(oi);
+          b.textContent = op.t;
+          card.appendChild(b);
+        });
+        var why = document.createElement("p");
+        why.className = "why";
+        why.hidden = true;
+        card.appendChild(why);
+        root.appendChild(card);
+      });
+    }
+
+    function quizScore() {
+      return state.quiz.reduce(function (sum, choice, i) {
+        return sum + (choice != null && QUIZ[i].options[choice].ok ? 1 : 0);
+      }, 0);
+    }
+
+    function updateQuizStatus() {
+      var answered = state.quiz.filter(function (v) { return v != null; }).length;
+      $("quizStatus").textContent = "أجبتِ " + answered + " من 3";
+    }
+
+    function fillChips(container, names) {
+      container.replaceChildren();
+      if (!names.length) {
+        var s = document.createElement("span");
+        s.textContent = "اعتمدتِ على المحاكاة — وهذا حل تصميمي صحيح";
+        container.appendChild(s);
+        return;
+      }
+      names.forEach(function (name) {
+        var chip = document.createElement("span");
+        chip.textContent = name;
+        container.appendChild(chip);
+      });
+    }
+
+    function burst() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var layer = $("confetti");
+      layer.replaceChildren();
+      var colors = ["#22d3ee", "#34d399", "#fbbf24", "#f472b6"];
+      var i;
+      for (i = 0; i < 18; i++) {
+        var bit = document.createElement("i");
+        bit.style.left = Math.random() * 100 + "%";
+        bit.style.background = colors[i % colors.length];
+        bit.style.animationDelay = (Math.random() * 0.2) + "s";
+        layer.appendChild(bit);
+      }
+    }
+
+    function showCertificate() {
+      if (state.certShown) return;
+      state.certShown = true;
+      var score = quizScore();
+      $("cert").hidden = false;
+      $("certScore").textContent = score + " / 3";
+      $("certMsg").textContent = score === 3
+        ? "أحسنتِ! اخترتِ الحساس المناسب في كل موقف، وحميتِ وضوح الشاشة والبطارية وثبات التطبيق."
+        : "أتممتِ التحدي. راجعي التفسير تحت كل موقف، ثم أعيدي الأسئلة إن أردتِ رفع النتيجة.";
+      $("certSensors").textContent = "…";
+      renderProgress(5, true);
+      burst();
+      playSuccess();
+      buzz([30, 40, 30, 40, 80]);
+      var reveal = function (items) {
+        var fresh = freshen(items || []);
+        var names = fresh.filter(function (item) { return item.ok; }).map(function (item) { return item.name; });
+        $("certSensors").textContent = String(names.length);
+        fillChips($("certChips"), names);
+      };
+      if (state.audit && !state.audit.some(function (item) { return item.pending; })) reveal(state.audit);
+      else runAudit().then(reveal).catch(function () { reveal([]); });
+      setTimeout(function () {
+        $("cert").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 250);
+    }
+
+    function onQuiz(btn) {
+      var qi = Number(btn.dataset.quiz);
+      var oi = Number(btn.dataset.opt);
+      if (state.quiz[qi] != null) return;
+      state.quiz[qi] = oi;
+      var card = btn.closest(".qcard");
+      var buttons = card.querySelectorAll("button");
+      buttons.forEach(function (b) {
+        var index = Number(b.dataset.opt);
+        b.disabled = true;
+        if (QUIZ[qi].options[index].ok) b.classList.add("is-correct");
+        else if (index === oi) b.classList.add("is-wrong");
+      });
+      var why = card.querySelector(".why");
+      var ok = QUIZ[qi].options[oi].ok;
+      why.hidden = false;
+      why.textContent = QUIZ[qi].why;
+      why.classList.toggle("is-good", ok);
+      why.classList.toggle("is-bad", !ok);
+      if (ok) { playOk(); buzz(15); } else { playBad(); buzz(35); }
+      updateQuizStatus();
+      if (state.quiz.every(function (v) { return v != null; })) showCertificate();
+    }
+
+    function onPoll(btn) {
+      if (state.poll != null) return;
+      var choice = Number(btn.dataset.poll);
+      state.poll = choice;
+      document.querySelectorAll("[data-poll]").forEach(function (b) {
+        var v = Number(b.dataset.poll);
+        b.disabled = true;
+        if (v === 1) b.classList.add("is-correct");
+        else if (v === choice) b.classList.add("is-wrong");
+      });
+      var fb = $("pollFeedback");
+      fb.hidden = false;
+      if (choice === 1) {
+        fb.className = "feedback is-good";
+        fb.textContent = "أحسنتِ! الدقة العالية عند الحاجة ثم إيقاف GPS يحمي البطارية. هذا توازن تصميم ذكي.";
+        playOk();
+        buzz(15);
+      } else {
+        fb.className = "feedback is-bad";
+        fb.textContent = "الدقة العالية المستمرة تستنزف البطارية حتى وأنتِ لا تتابعين طلبًا. اسألي: هل المهمة تحتاج الموقع الآن؟";
+        playBad();
+        buzz(30);
+      }
+    }
+
+    function resetPoll() {
+      state.poll = null;
+      document.querySelectorAll("[data-poll]").forEach(function (b) {
+        b.disabled = false;
+        b.classList.remove("is-correct", "is-wrong");
+      });
+      var fb = $("pollFeedback");
+      fb.hidden = true;
+      fb.textContent = "";
+      fb.className = "feedback";
+    }
+
+    function retryQuiz() {
+      state.quiz = [null, null, null];
+      state.certShown = false;
+      renderQuiz();
+      updateQuizStatus();
+      $("cert").hidden = true;
+      $("confetti").replaceChildren();
+      renderProgress(5, false);
+      $("quizMount").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function fullRestart() {
+      stopCamera();
+      stopTracking();
+      state.steps = 0;
+      state.lastSignal = 0;
+      state.lastStepAt = 0;
+      state.sigHist = [];
+      state.spark = [];
+      state.activity = "still";
+      state.quiz = [null, null, null];
+      state.certShown = false;
+      state.luxPinned = false;
+      state.batt = 8;
+      clearCanvas();
+      $("pad").classList.remove("flash");
+      paintActivity();
+      $("stepCount").textContent = "0";
+      $("simSlider").value = "0";
+      applyLux(320, "slider");
+      if (!state.orientationLive) setHeading(0);
+      resetPoll();
+      renderQuiz();
+      updateQuizStatus();
+      $("cert").hidden = true;
+      $("confetti").replaceChildren();
+      $("battWarn").hidden = true;
+      $("battBar").style.width = "0%";
+      $("battLabel").textContent = "أثر تقديري على البطارية أثناء التتبع: 0%";
+      $("battNote").textContent = "ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّليه أثناء الرحلة فقط.";
+      drawSpark();
+      goTo(1);
+      toast("بدأتِ التجربة من جديد. ارسمي من جديد في المحطة الأولى.");
+      playChime();
+    }
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      $("muteBtn").textContent = state.muted ? "🔇" : "🔊";
+      $("muteBtn").setAttribute("aria-pressed", state.muted ? "true" : "false");
+      $("muteBtn").setAttribute("aria-label", state.muted ? "تشغيل الصوت" : "كتم الصوت");
+      if (!state.muted) playOk();
+    }
+
+    function bind() {
+      $("muteBtn").addEventListener("click", toggleMute);
+      $("startBtn").addEventListener("click", begin);
+      $("enterBtn").addEventListener("click", function () {
+        unlockAudio();
+        playChime();
+        buzz(18);
+        goTo(1);
+      });
+      $("backBtn").addEventListener("click", function () { goTo(Math.max(0, state.stage - 1)); });
+      $("nextBtn").addEventListener("click", function () {
+        if (state.stage >= 5) return;
+        unlockAudio();
+        playChime();
+        buzz(18);
+        goTo(state.stage + 1);
+      });
+      $("shakeBtn").addEventListener("click", function () { unlockAudio(); simulateShake(); });
+      $("simSlider").addEventListener("input", function () {
+        var signal = Number($("simSlider").value);
+        state.sigHist = [];
+        detectActivityAndSteps(signal, performance.now(), true);
+        paintMotion({ x: signal, y: 0, z: 0, total: signal, signal: signal, sim: true });
+      });
+      $("luxSlider").addEventListener("input", function () {
+        state.luxPinned = true;
+        applyLux(Number($("luxSlider").value), "slider");
+      });
+      $("camBtn").addEventListener("click", function () { unlockAudio(); toggleCamera(); });
+      $("showPreview").addEventListener("change", function () {
+        $("luxVideo").classList.toggle("is-visible", $("showPreview").checked && state.cameraOn);
+      });
+      $("compassSlider").addEventListener("input", function () { setHeading(Number($("compassSlider").value)); });
+      $("watchBtn").addEventListener("click", toggleWatch);
+      $("auditBtn").addEventListener("click", function () { runAudit(); });
+      $("retryQuizBtn").addEventListener("click", retryQuiz);
+      $("restartBtn").addEventListener("click", function () { unlockAudio(); fullRestart(); });
+      var canvas = $("draw");
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", onMove);
+      canvas.addEventListener("pointerup", onUp);
+      canvas.addEventListener("pointercancel", onUp);
+      canvas.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+      window.addEventListener("pointerup", onUp);
+      window.addEventListener("resize", function () { if (state.stage === 1) fitCanvas(); });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stopCamera(); });
+      window.addEventListener("pagehide", function () {
+        stopCamera();
+        if (state.watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(state.watchId);
+        stopBatt();
+        if (state.lightSensor) { try { state.lightSensor.stop(); } catch (err) {} }
+      });
+      document.addEventListener("click", function (e) {
+        var sw = e.target.closest(".swatch");
+        if (sw) {
+          state.color = sw.dataset.color;
+          document.querySelectorAll(".swatch").forEach(function (s) {
+            s.setAttribute("aria-pressed", s === sw ? "true" : "false");
+          });
+          return;
+        }
+        var q = e.target.closest("[data-quiz]");
+        if (q) { onQuiz(q); return; }
+        var p = e.target.closest("[data-poll]");
+        if (p) onPoll(p);
+      });
+    }
+
+    function init() {
+      if (!window.isSecureContext) $("secureBanner").hidden = false;
+      renderQuiz();
+      drawSpark();
+      applyLux(320, "slider");
+      setHeading(0);
+      renderProgress(0, false);
+      updateDock();
+      bind();
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
