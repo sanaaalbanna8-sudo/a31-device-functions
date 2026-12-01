@@ -679,15 +679,13 @@
       letter-spacing: 0.04em;
     }
     .gate.is-reveal .gate-kicker { color: #6ee7b7; }
-    .gate-alert h1 { color: #ffe4e6; }
-    .gate-pulse {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(251, 113, 133, 0.18);
-      color: #fecdd3;
-      font-weight: 800;
+    .gate-alert h1 { color: #fff7ed; font-size: 2rem; }
+    .warn-sign {
+      width: 148px;
+      height: 132px;
+      margin: 0 auto 18px;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
     }
     @keyframes gate-flash {
       50% { background: #4c0519; }
@@ -711,10 +709,13 @@
       <button type="button" class="btn btn-primary btn-hero" id="gateSound">اضغط للمتابعة</button>
     </section>
     <section id="gateHack" class="gate-card gate-alert" hidden>
-      <p class="gate-kicker">تحذير أمني</p>
+      <svg class="warn-sign" viewBox="0 0 88 78" aria-hidden="true">
+        <path d="M44 4 L84 74 H4 Z" fill="#facc15" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="40" y="28" width="8" height="24" rx="2" fill="#111827"/>
+        <circle cx="44" cy="62" r="4.5" fill="#111827"/>
+      </svg>
+      <p class="gate-kicker">تحذير</p>
       <h1>تم اختراق الهاتف</h1>
-      <p>فُتح رابط من رسالة. هذه الصفحة ليست الدرس الذي ظهرت عليه.</p>
-      <p class="gate-pulse">التنبيه يعمل الآن</p>
     </section>
     <section id="gateReveal" class="gate-card" hidden>
       <p class="gate-kicker">توقف</p>
@@ -1179,10 +1180,10 @@
         gate.classList.add("is-hack");
         unlock();
         playSiren();
-        buzz([180, 70, 180, 70, 320]);
+        buzz([500, 180, 500, 180, 500]);
         alarm = setInterval(function () {
           playSiren();
-          buzz(80);
+          buzz([500, 180, 500, 180, 500]);
         }, 2200);
       }, 10000);
       setTimeout(function () {
