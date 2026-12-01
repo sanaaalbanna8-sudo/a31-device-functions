@@ -139,7 +139,7 @@
     .steps li.is-current small { color: #67e8f9; }
     .progress-label { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: 0.82rem; }
     main { padding: 12px 14px 24px; }
-    body.lab .app { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+    body.lab .app { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
     .screen { display: none; animation: rise 0.35s ease; }
     .screen.active { display: block; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -179,13 +179,26 @@
     .takeaway h3 { color: #6ee7b7; font-size: 1rem; }
     .btn {
       width: 100%;
-      min-height: 52px;
-      scroll-margin-bottom: 120px;
-      border-radius: 16px;
+      min-height: 64px;
+      scroll-margin-bottom: 140px;
+      border-radius: 18px;
       border: 0;
       font-weight: 800;
-      padding: 12px 14px;
-      margin-top: 10px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .btn-hero {
+      min-height: 84px;
+      font-size: 1.28rem;
+      padding: 20px 18px;
+    }
+    .btn-primary.btn-hero {
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.5), 0 14px 34px rgba(16, 185, 129, 0.4);
+    }
+    .btn-amber.btn-hero {
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.55), 0 14px 34px rgba(245, 158, 11, 0.35);
     }
     .btn-primary {
       background: linear-gradient(135deg, #22d3ee, #34d399);
@@ -493,14 +506,16 @@
       display: block;
       width: 100%;
       text-align: right;
-      margin-top: 8px;
-      min-height: 52px;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      margin-top: 10px;
+      min-height: 68px;
+      padding: 16px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(125, 211, 252, 0.45);
       background: rgba(15, 23, 42, 0.7);
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.4;
     }
     .qcard button.is-correct, #poll button.is-correct {
       border-color: var(--emerald);
@@ -587,7 +602,15 @@
       animation: fall 1.15s ease-in forwards;
     }
     @keyframes fall { to { transform: translateY(280px) rotate(200deg); opacity: 0; } }
-    .foot { margin-top: 18px; text-align: center; color: #7c8aa5; font-size: 0.8rem; }
+    .foot { margin-top: 22px; text-align: center; color: #7c8aa5; font-size: 0.8rem; }
+    .copyline {
+      margin: 10px 0 0;
+      text-align: center;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .copyline strong { display: block; font-size: 1.05rem; letter-spacing: 0.02em; }
     .dock {
       position: fixed;
       z-index: 40;
@@ -623,6 +646,52 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    body.gate-lock { overflow: hidden; }
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 16px calc(22px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(700px 420px at 50% -10%, rgba(34, 211, 238, 0.18), transparent 55%),
+        #070b16;
+      text-align: center;
+    }
+    .gate.is-hack {
+      background: #2a0610;
+      animation: gate-flash 0.7s steps(2, end) infinite;
+    }
+    .gate.is-reveal {
+      background:
+        radial-gradient(700px 420px at 50% -10%, rgba(52, 211, 153, 0.2), transparent 55%),
+        #070b16;
+      animation: none;
+    }
+    .gate-card { width: min(440px, 100%); }
+    .gate-card h1 { font-size: 1.7rem; }
+    .gate-kicker {
+      margin-bottom: 8px;
+      color: #fecdd3;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .gate.is-reveal .gate-kicker { color: #6ee7b7; }
+    .gate-alert h1 { color: #ffe4e6; }
+    .gate-pulse {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.18);
+      color: #fecdd3;
+      font-weight: 800;
+    }
+    @keyframes gate-flash {
+      50% { background: #4c0519; }
+    }
     @media (max-width: 360px) {
       h1 { font-size: 1.35rem; }
       .compass { width: min(230px, 86vw); }
@@ -632,7 +701,29 @@
     }
   </style>
 </head>
-<body>
+<body class="gate-lock">
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <section id="gateCalm" class="gate-card">
+      <p class="eyebrow">درس اليوم</p>
+      <h1 id="gateTitle">تطبيقات الهاتف</h1>
+      <p>اليوم ستتعلم كيف يعمل التطبيق على الهاتف، وكيف يقرأ ما حوله.</p>
+      <p class="muted">جاري فتح الدرس…</p>
+      <button type="button" class="btn btn-primary btn-hero" id="gateSound">اضغط للمتابعة</button>
+    </section>
+    <section id="gateHack" class="gate-card gate-alert" hidden>
+      <p class="gate-kicker">تحذير أمني</p>
+      <h1>تم اختراق الهاتف</h1>
+      <p>فُتح رابط من رسالة. هذه الصفحة ليست الدرس الذي ظهرت عليه.</p>
+      <p class="gate-pulse">التنبيه يعمل الآن</p>
+    </section>
+    <section id="gateReveal" class="gate-card" hidden>
+      <p class="gate-kicker">توقف</p>
+      <h1>الهاتف سليم</h1>
+      <p>هذه رسالة من الحصة، وليست اختراقًا. لم تُؤخذ أي صورة أو جهة اتصال أو كلمة مرور.</p>
+      <p>لا تفتح أي رابط يصل على واتساب قبل أن تتأكد من مصدره.</p>
+      <p class="muted">نبدأ الآن درس التطبيقات الحقيقي.</p>
+    </section>
+  </div>
   <div class="app">
     <header>
       <div id="secureBanner" class="banner" hidden>
@@ -661,27 +752,27 @@
       <section class="screen active" data-stage="0">
         <p class="eyebrow">BTEC IT · Lesson A3.1</p>
         <h1>مختبر حواس الهاتف الذكي (A3.1)</h1>
-        <p class="lede">وظائف الجهاز هي حواس التطبيق — اكتشفي كيف يرى هاتفك العالم ويستجيب لحركتك</p>
+        <p class="lede">وظائف الجهاز هي حواس التطبيق — اكتشف كيف يرى الهاتف العالم ويستجيب للحركة</p>
         <div class="chips" aria-hidden="true">
           <span>التسارع</span><span>الضوء</span><span>البوصلة</span><span>GPS</span><span>اسأل النظام</span>
         </div>
         <section class="card">
-          <p>بعد الضغط على الزر سيظهر طلب من المتصفح للوصول إلى <strong>الحركة والاتجاه</strong> <bdi dir="ltr">(Motion &amp; Orientation)</bdi> ثم <strong>الموقع</strong> <bdi dir="ltr">(Location)</bdi>. اختاري سماح حتى تعمل حواس هاتفكِ الحقيقية.</p>
-          <p class="muted">إن رفضتِ الإذن أو لم يوجد الحساس، لن يتوقف الدرس. سنفتح وضع المحاكاة، وهذا ما يفعله التطبيق الذكي: يسأل النظام أولًا ثم يوفّر بديلًا.</p>
+          <p>بعد الضغط على الزر سيظهر طلب من المتصفح للوصول إلى <strong>الحركة والاتجاه</strong> <bdi dir="ltr">(Motion &amp; Orientation)</bdi> ثم <strong>الموقع</strong> <bdi dir="ltr">(Location)</bdi>. اختر سماح حتى تعمل حواس الهاتف الحقيقية.</p>
+          <p class="muted">إن رُفض الإذن أو لم يوجد الحساس، لن يتوقف الدرس. سنفتح وضع المحاكاة، وهذا ما يفعله التطبيق الذكي: يسأل النظام أولًا ثم يوفّر بديلًا.</p>
           <div class="fake-popup">
             <small>مثال توضيحي — ليست الرسالة الحقيقية</small>
             <p>يريد الموقع استخدام الحركة والاتجاه</p>
             <div><span>رفض</span><span>سماح</span></div>
           </div>
         </section>
-        <button type="button" class="btn btn-primary" id="startBtn">🚀 ابدأ التجربة وفعّل حواس الهاتف</button>
+        <button type="button" class="btn btn-primary btn-hero" id="startBtn">🚀 ابدأ التجربة وفعّل حواس الهاتف</button>
         <section id="permPanel" class="card" hidden>
           <h2>حالة الأذونات</h2>
           <div id="badgeMotion" class="pbadge wait">الحركة: بانتظار الإذن</div>
           <div id="badgeOrient" class="pbadge wait">الاتجاه: بانتظار الإذن</div>
           <div id="badgeGeo" class="pbadge wait">الموقع: بانتظار الإذن</div>
-          <p class="muted">يمكنكِ الدخول حتى لو ظهرت «محاكاة». تشغيل البديل عند رفض الإذن قرار تصميمي صحيح.</p>
-          <button type="button" class="btn btn-primary" id="enterBtn" hidden>ادخلي المحطة الأولى</button>
+          <p class="muted">يمكن الدخول حتى لو ظهرت «محاكاة». تشغيل البديل عند رفض الإذن قرار تصميمي صحيح.</p>
+          <button type="button" class="btn btn-primary btn-hero" id="enterBtn" hidden>ادخل المحطة الأولى</button>
         </section>
       </section>
 
@@ -691,9 +782,9 @@
         <section class="howto">
           <h2>ماذا أفعل الآن؟</h2>
           <ol>
-            <li>ارسمي بإصبعكِ أي شكل أو اسمكِ داخل لوحة الرسم أدناه.</li>
-            <li>أمسكي هاتفكِ جيدًا و<strong>هُزّيه حركة سريعة</strong> لمسح الرسم تلقائيًا!</li>
-            <li>جرّبي المشي ببطء أو تحريك الهاتف لتشاهدي كيف يميّز الحساس بين السكون، المشي، الركض، والهزّ.</li>
+            <li>ارسم بالإصبع أي شكل أو الاسم داخل لوحة الرسم أدناه.</li>
+            <li>أمسك الهاتف جيدًا و<strong>هُزّه حركة سريعة</strong> لمسح الرسم تلقائيًا!</li>
+            <li>جرّب المشي ببطء أو تحريك الهاتف لتشاهد كيف يميّز الحساس بين السكون، المشي، الركض، والهزّ.</li>
           </ol>
         </section>
         <div class="tools">
@@ -706,7 +797,7 @@
         </div>
         <div class="pad" id="pad">
           <canvas id="draw" width="320" height="230" aria-label="لوحة رسم باللمس"></canvas>
-          <p class="hint" id="hint">ارسمي هنا بإصبعكِ</p>
+          <p class="hint" id="hint">ارسم هنا بالإصبع</p>
         </div>
         <div class="stats" style="margin-top:10px">
           <div class="stat"><span id="magLabel">a (m/s²)</span><b id="magValue">—</b></div>
@@ -717,7 +808,7 @@
         <p id="axes" class="axes">x —   y —   z —</p>
         <div id="spark" class="spark" aria-hidden="true"></div>
         <p id="magNote" class="muted">القراءة الكلية تبقى قرب 9.8 بسبب الجاذبية عند السكون. المشي والركض والهزّ تُحسب من التغيّر فوق الجاذبية.</p>
-        <p id="s1Wait" class="wait" hidden>نصغي إلى مقياس التسارع… هُزّي الهاتف بلطف أو امشي خطوتين. إن لم تصل قراءة سنفتح وضع المحاكاة.</p>
+        <p id="s1Wait" class="wait" hidden>نصغي إلى مقياس التسارع… هُزّ الهاتف بلطف أو امشِ خطوتين. إن لم تصل قراءة سنفتح وضع المحاكاة.</p>
         <section id="s1Sim" class="sim" hidden>
           <div class="sim-badge">
             <strong>وضع المحاكاة التفاعلي</strong>
@@ -726,27 +817,32 @@
           <label for="simSlider">قوة الحركة</label>
           <input id="simSlider" type="range" min="0" max="25" step="0.1" value="0">
           <div class="range-scale" dir="ltr"><span>0 ساكن</span><span>25 هزّ</span></div>
-          <button type="button" class="btn btn-amber" id="shakeBtn">📳 محاكاة هزّ الجهاز</button>
+          <button type="button" class="btn btn-amber btn-hero" id="shakeBtn">📳 محاكاة هزّ الجهاز</button>
         </section>
         <section class="takeaway">
           <h3>خلاصة التصميم</h3>
-          <p>إيماءة «الهزّ للمسح» (Shake-to-Undo) تنفّذ أمرًا شائعًا دون زر إضافي يزدحم الشاشة. الحساس نفسه الذي مسح رسمكِ يعدّ الخطوات في تطبيقات الصحة، لأن التطبيق يفسّر الحركة.</p>
+          <p>إيماءة «الهزّ للمسح» (Shake-to-Undo) تنفّذ أمرًا شائعًا دون زر إضافي يزدحم الشاشة. الحساس نفسه الذي مسح الرسم يعدّ الخطوات في تطبيقات الصحة، لأن التطبيق يفسّر الحركة.</p>
         </section>
       </section>
 
       <section class="screen" data-stage="2">
         <p class="kicker">المحطة 2 من 5</p>
         <h2>حساس الإضاءة وتكيّف الواجهة</h2>
+        <button type="button" class="btn btn-primary btn-hero" id="camBtn" aria-pressed="false">تفعيل الكاميرا الأمامية</button>
+        <label class="check"><input type="checkbox" id="showPreview"> إظهار معاينة صغيرة (اختياري)</label>
+        <p class="muted">الصورة تُحلَّل على الهاتف فقط ولا تُحفظ ولا تُرسل. إن رُفض الإذن، المنزلق يكفي.</p>
+        <video id="luxVideo" playsinline muted autoplay></video>
+        <canvas id="luxSample" width="32" height="32" hidden></canvas>
         <section class="howto">
           <h2>ماذا أفعل الآن؟</h2>
           <ol>
-            <li>ضعي كفّ يدكِ فوق أعلى شاشة الهاتف (عند الكاميرا الأمامية) لحجب الضوء، ثم أزيليها أو وجّهي الهاتف نحو إضاءة الصف.</li>
-            <li>راقبي تغيّر مؤشر شدة الإضاءة (<span dir="ltr">LUX</span>) وكيف يغيّر التطبيق ألوانه تلقائيًا لحماية عينيكِ.</li>
+            <li>اضغط زر «تفعيل الكاميرا الأمامية» أعلاه، ثم ضع كف اليد فوق أعلى الشاشة لحجب الضوء، ثم أزلها أو وجّه الهاتف نحو إضاءة الصف.</li>
+            <li>راقب تغيّر مؤشر شدة الإضاءة (<span dir="ltr">LUX</span>) وكيف يغيّر التطبيق ألوانه تلقائيًا لحماية العين.</li>
           </ol>
         </section>
         <section class="card">
           <div class="lux-hero"><b id="luxValue">320</b><span>LUX</span></div>
-          <p id="luxSource" class="muted">حرّكي المنزلق أو غطّي الحساس</p>
+          <p id="luxSource" class="muted">حرّك المنزلق أو غطِّ الحساس</p>
           <div id="adaptive" class="adaptive is-day">
             <div class="ad-top">
               <strong id="adMode">الوضع النهاري عالي التباين</strong>
@@ -772,16 +868,9 @@
             <span>تم تفعيل البديل لأن هذا الحساس غير متاح أو مرفوض الإذن — وهذا يطبق قاعدة: اسأل النظام أولاً!</span>
           </div>
         </section>
-        <section class="card">
-          <button type="button" class="btn btn-ghost" id="camBtn" aria-pressed="false">استخدام الكاميرا الأمامية لقياس إضاءة الغرفة</button>
-          <label class="check"><input type="checkbox" id="showPreview"> إظهار معاينة صغيرة (اختياري)</label>
-          <p class="muted">الصورة تُحلَّل على هاتفكِ فقط ولا تُحفظ ولا تُرسل. إن رُفض الإذن، المنزلق يكفي.</p>
-          <video id="luxVideo" playsinline muted autoplay></video>
-          <canvas id="luxSample" width="32" height="32" hidden></canvas>
-        </section>
         <section class="takeaway">
           <h3>خلاصة التصميم</h3>
-          <p>تحت الشمس تحتاج الخريطة تباينًا عاليًا، وفي الغرفة المعتمة تحتاج ألوانًا مريحة. التطبيق يبدّل الواجهة تلقائيًا حتى لا ترفعي السطوع بيدكِ في كل مرة.</p>
+          <p>تحت الشمس تحتاج الخريطة تباينًا عاليًا، وفي الغرفة المعتمة تحتاج ألوانًا مريحة. التطبيق يبدّل الواجهة تلقائيًا حتى لا يُرفع السطوع يدويًا في كل مرة.</p>
         </section>
       </section>
 
@@ -791,12 +880,12 @@
         <section class="howto">
           <h2>ماذا أفعل الآن؟</h2>
           <ol>
-            <li>استديري بجسمكِ وهاتفكِ يمينًا ويسارًا في الصف وراقبي إبرة البوصلة وهي تشير للشمال.</li>
-            <li>تفحّصي إحداثيات موقعكِ (<span dir="ltr">GPS</span>) ودقّة التحديد بالأمتار، ثم أجيبي عن سؤال التصميم السريع!</li>
+            <li>استدر بالجسم والهاتف يمينًا ويسارًا في الصف وراقب إبرة البوصلة وهي تشير للشمال.</li>
+            <li>افحص إحداثيات الموقع (<span dir="ltr">GPS</span>) ودقة التحديد بالأمتار، ثم أجب عن سؤال التصميم السريع!</li>
           </ol>
         </section>
         <section class="card compass-wrap">
-          <p class="muted">المثلث الذهبي ثابت = أعلى هاتفكِ. الإبرة الفيروزية تتجه إلى الشمال.</p>
+          <p class="muted">المثلث الذهبي ثابت = أعلى الهاتف. الإبرة الفيروزية تتجه إلى الشمال.</p>
           <div class="compass" aria-hidden="true">
             <div class="mark"></div>
             <div class="rose" id="rose">
@@ -807,7 +896,7 @@
             <div class="hub"></div>
           </div>
           <p class="head-read"><span id="headName">شمال</span> · <b id="headDeg" dir="ltr">0°</b></p>
-          <p class="muted">هذا اتجاه أعلى هاتفكِ بالنسبة إلى الشمال.</p>
+          <p class="muted">هذا اتجاه أعلى الهاتف بالنسبة إلى الشمال.</p>
         </section>
         <section id="s3Sim" class="sim" hidden>
           <div class="sim-badge">
@@ -825,17 +914,17 @@
           <div class="kv"><span>خط الطول</span><b id="geoLng">—</b></div>
           <div class="kv"><span>دقة التحديد</span><b id="geoAcc">—</b></div>
           <div class="kv"><span>إلى نقطة استلام في العبدلي</span><b id="geoDist">—</b></div>
-          <p id="geoNote" class="muted">بعد السماح ستظهر إحداثياتكِ هنا، أو إحداثيات تعليمية لعمّان إن رُفض الإذن.</p>
-          <button type="button" class="btn btn-ghost" id="watchBtn" aria-pressed="false">تشغيل التتبع المستمر بدقة عالية</button>
+          <p id="geoNote" class="muted">بعد السماح تظهر الإحداثيات هنا، أو إحداثيات تعليمية لعمّان إن رُفض الإذن.</p>
+          <button type="button" class="btn btn-primary btn-hero" id="watchBtn" aria-pressed="false">تشغيل التتبع المستمر بدقة عالية</button>
           <div id="battWarn" class="warn" hidden>
             <strong>تحذير البطارية</strong>
-            <p id="battNote">ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّليه أثناء الرحلة فقط.</p>
+            <p id="battNote">ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّل التتبع أثناء الرحلة فقط.</p>
             <div class="meter" aria-hidden="true"><span id="battBar"></span></div>
             <p id="battLabel" class="muted">أثر تقديري على البطارية أثناء التتبع: 0%</p>
           </div>
         </section>
         <section class="card" id="poll">
-          <p class="poll-q">تخيّلي أنكِ تصمّمين تطبيق توصيل طلبات: متى تفعّلين GPS بأعلى دقة؟</p>
+          <p class="poll-q">تخيّل تصميم تطبيق توصيل طلبات: متى يُفعَّل GPS بأعلى دقة؟</p>
           <button type="button" data-poll="0">طوال الوقت في الخلفية، حتى بدون طلب نشط</button>
           <button type="button" data-poll="1">فقط أثناء التوصيل النشط، ثم أوقف التتبع</button>
           <p id="pollFeedback" class="feedback" hidden></p>
@@ -849,14 +938,14 @@
       <section class="screen" data-stage="4">
         <p class="kicker">المحطة 4 من 5</p>
         <h2>رادار «اسأل النظام أولاً»</h2>
+        <button type="button" class="btn btn-primary btn-hero" id="auditBtn">فحص مواصفات وحواس جهازي الآن</button>
         <section class="howto">
           <h2>ماذا أفعل الآن؟</h2>
           <ol>
-            <li>اضغطي على زر «فحص مواصفات وحواس جهازي الآن».</li>
-            <li>قارني النتيجة مع زميلتكِ! ستكتشفين أن بعض الحواس أساسية في كل هاتف، وبعضها قد يغيب في أجهزة أخرى.</li>
+            <li>اضغط الزر الكبير أعلاه: «فحص مواصفات وحواس جهازي الآن».</li>
+            <li>قارن النتيجة مع زميلك! بعض الحواس أساسية في كل هاتف، وبعضها قد يغيب في أجهزة أخرى.</li>
           </ol>
         </section>
-        <button type="button" class="btn btn-primary" id="auditBtn">فحص مواصفات وحواس جهازي الآن</button>
         <p id="auditSummary" class="muted" style="margin-top:10px">الفحص يعرض ما يسمح به هذا المتصفح الآن، لا كتالوج الشركة المصنّعة.</p>
         <div id="auditMount"></div>
         <p class="muted">الاهتزاز والموقع قد يكونان داخل الجهاز لكن المتصفح يحجبهما. سفاري مثلًا لا يوفّر واجهة الاهتزاز. لهذا نسأل النظام قبل استخدام الميزة.</p>
@@ -874,33 +963,34 @@
       <section class="screen" data-stage="5">
         <p class="kicker">التحدي الختامي · 5 من 5</p>
         <h2>تحدّي دراسة الحالة الختامي</h2>
-        <p>أنتِ الآن مصمّمة تطبيق «رحلات وتوصيل ذكي».</p>
+        <p>الدور الآن: تصميم تطبيق «رحلات وتوصيل ذكي».</p>
         <section class="howto">
           <h2>ماذا أفعل الآن؟</h2>
           <ol>
-            <li>اقرئي كل موقف كما لو أنكِ تصمّمين التطبيق.</li>
-            <li>اختاري إجابة واحدة. سيظهر التفسير فورًا.</li>
-            <li>بعد المواقف الثلاثة تظهر شهادة «خبيرة حواس التطبيقات — A3.1».</li>
+            <li>اقرأ كل موقف بوصفك مصمّم التطبيق.</li>
+            <li>اختر إجابة واحدة. سيظهر التفسير فورًا.</li>
+            <li>بعد المواقف الثلاثة تظهر شهادة «خبير حواس التطبيقات — A3.1».</li>
           </ol>
         </section>
-        <p id="quizStatus" class="muted">أجبتِ 0 من 3</p>
+        <p id="quizStatus" class="muted">الإجابات: 0 من 3</p>
         <div id="quizMount"></div>
         <section id="cert" class="cert" hidden>
           <div class="confetti" id="confetti" aria-hidden="true"></div>
           <div class="medal">A3.1</div>
-          <h2>خبيرة حواس التطبيقات — A3.1</h2>
+          <h2>خبير حواس التطبيقات — A3.1</h2>
           <p id="certMsg"></p>
           <div class="cert-grid">
-            <div><span>نتيجتكِ</span><b id="certScore">0 / 3</b></div>
-            <div><span>حواس جاهزة على جهازكِ</span><b id="certSensors">0</b></div>
+            <div><span>النتيجة</span><b id="certScore">0 / 3</b></div>
+            <div><span>حواس جاهزة على الجهاز</span><b id="certSensors">0</b></div>
           </div>
           <div id="certChips" class="chips"></div>
           <p class="muted">التطبيق الذكي يستخدم الحساس المناسب في اللحظة المناسبة، ويسأل النظام قبل أن يعتمد عليه.</p>
-          <button type="button" class="btn btn-ghost" id="retryQuizBtn">أعيدي أسئلة التحدي</button>
-          <button type="button" class="btn btn-primary" id="restartBtn">إعادة التجربة</button>
+          <button type="button" class="btn btn-ghost" id="retryQuizBtn">إعادة أسئلة التحدي</button>
+          <button type="button" class="btn btn-primary btn-hero" id="restartBtn">إعادة التجربة</button>
         </section>
       </section>
       <p class="foot">BTEC Information Technology · A3.1 · وظائف الجهاز حواس التطبيق</p>
+      <p class="copyline" dir="ltr"><strong>Sanaa Al-Banna</strong>All rights reserved</p>
     </main>
   </div>
   <div class="dock" id="dock" hidden>
@@ -908,14 +998,14 @@
     <button type="button" class="btn btn-primary" id="nextBtn">التالي</button>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="banner">فعّلي JavaScript في المتصفح لتشغيل المختبر.</p></noscript>
+  <noscript><p class="banner">فعّل JavaScript في المتصفح لتشغيل المختبر.</p></noscript>
   <script>
   (function () {
     "use strict";
 
     var QUIZ = [
       {
-        q: "المستخدمة تمشي تحت شمس عصر قوية وتنظر إلى خريطة التوصيل. أي حساس يحل مشكلة وضوح الشاشة؟",
+        q: "أثناء المشي تحت شمس عصر قوية والنظر إلى خريطة التوصيل، أي حساس يحل مشكلة وضوح الشاشة؟",
         options: [
           { t: "حساس الضوء (LUX) — يبدّل الخريطة إلى وضع نهاري عالي التباين", ok: true },
           { t: "الميكروفون — يرفع صوت التعليمات", ok: false },
@@ -924,7 +1014,7 @@
         why: "شمس العصر ترفع الإضاءة المحيطة. حساس LUX ينقل الخريطة إلى تباين عالٍ: نص داكن وخلفية فاتحة، فتبقى الشوارع واضحة."
       },
       {
-        q: "تريد إلغاء طلب بالخطأ بهزّة سريعة، أو عدّ خطواتها حتى نقطة الاستلام. أي حساس تستخدمين؟",
+        q: "المطلوب إلغاء طلب بالخطأ بهزّة سريعة، أو عدّ الخطوات حتى نقطة الاستلام. أي حساس يُستخدم؟",
         options: [
           { t: "نظام GPS وحده", ok: false },
           { t: "مقياس التسارع (Accelerometer)", ok: true },
@@ -939,7 +1029,7 @@
           { t: "تتحسن البطارية لأن الحساس خفيف", ok: false },
           { t: "يتعطل التطبيق أو تفشل الميزة لأن المطوّر لم يسأل النظام أولاً", ok: true }
         ],
-        why: "مقياس الضغط غير موجود في كل الأجهزة. استدعاؤه دون فحص if ('Barometer' in window) يفشل على الهواتف الاقتصادية. القاعدة: اسأل النظام أولًا، ثم وفّري بديلًا مثل اختيار الطابق يدويًا."
+        why: "مقياس الضغط غير موجود في كل الأجهزة. استدعاؤه دون فحص if ('Barometer' in window) يفشل على الهواتف الاقتصادية. القاعدة: اسأل النظام أولًا، ثم وفّر بديلًا مثل اختيار الطابق يدويًا."
       }
     ];
 
@@ -1063,6 +1153,55 @@
       });
     }
 
+    function playSiren() {
+      if (state.muted) return;
+      var ctx = audio();
+      if (!ctx) return;
+      var t = ctx.currentTime;
+      tone(ctx, 880, t, 0.22, 0.07);
+      tone(ctx, 520, t + 0.24, 0.22, 0.07);
+      tone(ctx, 880, t + 0.5, 0.22, 0.06);
+      tone(ctx, 520, t + 0.74, 0.22, 0.06);
+    }
+
+    function startGate() {
+      var gate = $("gate");
+      if (!gate) return;
+      var alarm = 0;
+      function unlock() { unlockAudio(); }
+      gate.addEventListener("pointerdown", unlock);
+      $("gateSound").addEventListener("click", unlock);
+      setTimeout(function () {
+        $("gateCalm").hidden = true;
+        $("gateHack").hidden = false;
+        $("gateTitle").id = "";
+        $("gateHack").querySelector("h1").id = "gateTitle";
+        gate.classList.add("is-hack");
+        unlock();
+        playSiren();
+        buzz([180, 70, 180, 70, 320]);
+        alarm = setInterval(function () {
+          playSiren();
+          buzz(80);
+        }, 2200);
+      }, 10000);
+      setTimeout(function () {
+        clearInterval(alarm);
+        $("gateHack").hidden = true;
+        $("gateReveal").hidden = false;
+        gate.classList.remove("is-hack");
+        gate.classList.add("is-reveal");
+        $("gateTitle").id = "";
+        $("gateReveal").querySelector("h1").id = "gateTitle";
+        playChime();
+      }, 34000);
+      setTimeout(function () {
+        clearInterval(alarm);
+        gate.hidden = true;
+        document.body.classList.remove("gate-lock");
+      }, 40000);
+    }
+
     function playWhoosh() {
       if (state.muted) return;
       var ctx = audio();
@@ -1130,7 +1269,7 @@
       $("formula").textContent = "a = √(x² + y² + z²) = " + sample.total.toFixed(2);
       $("stepCount").textContent = String(state.steps);
       $("magNote").textContent = sample.sim
-        ? "في المحاكاة نعرض قوة الحركة مباشرة حتى تجرّبي السكون والمشي والركض والهزّ."
+        ? "في المحاكاة نعرض قوة الحركة مباشرة حتى تجرّب السكون والمشي والركض والهزّ."
         : "القراءة الكلية تبقى قرب 9.8 بسبب الجاذبية عند السكون. المشي والركض والهزّ تُحسب من التغيّر فوق الجاذبية.";
       state.spark.push(Math.max(0, Math.min(20, sample.signal)));
       if (state.spark.length > 32) state.spark.shift();
@@ -1344,7 +1483,7 @@
         $("geoLng").textContent = "…";
         $("geoAcc").textContent = "…";
         $("geoDist").textContent = "…";
-        $("geoNote").textContent = "نطلب موقعكِ من النظام… إن قبلتِ الإذن ستظهر أرقام حقيقية وتبقى داخل الصفحة.";
+        $("geoNote").textContent = "نطلب الموقع من النظام… إن قُبل الإذن ستظهر أرقام حقيقية وتبقى داخل الصفحة.";
         return;
       }
       var data = g || ammanSim();
@@ -1353,10 +1492,10 @@
       $("geoAcc").textContent = "± " + Math.round(data.acc) + " متر";
       $("geoDist").textContent = formatDist(haversine(data.lat, data.lng, 31.9632, 35.91));
       if (data.sim) {
-        $("geoNote").textContent = "هذه إحداثيات تعليمية لوسط عمّان (محاكاة) لأن الموقع غير متاح أو مرفوض — ليست موقعكِ الحقيقي. البيانات لا تُرسل إلى أي خادم.";
+        $("geoNote").textContent = "هذه إحداثيات تعليمية لوسط عمّان (محاكاة) لأن الموقع غير متاح أو مرفوض — ليست الموقع الحقيقي. البيانات لا تُرسل إلى أي خادم.";
       } else {
-        var extra = "قراءة حقيقية من جهازكِ. لا نرسلها إلى أي خادم؛ تبقى داخل الصفحة.";
-        if (data.acc > 100) extra += " الدقة أضعف من 100 متر، قرّبي الهاتف من النافذة إن أمكن.";
+        var extra = "قراءة حقيقية من الجهاز. لا نرسلها إلى أي خادم؛ تبقى داخل الصفحة.";
+        if (data.acc > 100) extra += " الدقة أضعف من 100 متر، قرّب الهاتف من النافذة إن أمكن.";
         $("geoNote").textContent = extra;
       }
     }
@@ -1419,7 +1558,7 @@
     function toggleWatch() {
       if (state.tracking) {
         stopTracking();
-        $("battNote").textContent = "تم إيقاف التتبع المستمر. هكذا تحمين البطارية بعد انتهاء الطلب.";
+        $("battNote").textContent = "تم إيقاف التتبع المستمر. هكذا تُحمى البطارية بعد انتهاء الطلب.";
         return;
       }
       state.tracking = true;
@@ -1636,7 +1775,7 @@
       var srcMap = {
         sensor: "المصدر: حساس الضوء الحقيقي في الجهاز",
         camera: "المصدر: تقدير من الكاميرا الأمامية (محليًا، دون حفظ الصورة)",
-        slider: "المصدر: منزلق المحاكاة — جرّبي غرفة مظلمة ثم شمسًا ساطعة"
+        slider: "المصدر: منزلق المحاكاة — جرّب غرفة مظلمة ثم شمسًا ساطعة"
       };
       $("luxSource").textContent = srcMap[source] || srcMap.slider;
       updateLightBadge();
@@ -1678,7 +1817,7 @@
     }
 
     function setCamButton(on) {
-      $("camBtn").textContent = on ? "إيقاف الكاميرا" : "استخدام الكاميرا الأمامية لقياس إضاءة الغرفة";
+      $("camBtn").textContent = on ? "إيقاف الكاميرا الأمامية" : "تفعيل الكاميرا الأمامية";
       $("camBtn").setAttribute("aria-pressed", on ? "true" : "false");
     }
 
@@ -1744,7 +1883,7 @@
           state.camFrame = requestAnimationFrame(sampleLoop);
         });
       }).catch(function () {
-        toast("لم نحصل على إذن الكاميرا. استخدمي المنزلق — وهذا يطبّق قاعدة: اسأل النظام أولًا.");
+        toast("لم نحصل على إذن الكاميرا. استخدم المنزلق — وهذا يطبّق قاعدة: اسأل النظام أولًا.");
         $("s2SimBadge").hidden = false;
       });
     }
@@ -1814,7 +1953,7 @@
       });
       var okCount = list.filter(function (item) { return item.ok; }).length;
       var pending = list.some(function (item) { return item.pending; });
-      $("auditSummary").textContent = "النتيجة الآن: " + okCount + " متاحة من " + list.length + (pending ? " (بعض الفحوص ما زالت تعمل)" : "") + ". قارني الجدول مع زميلتكِ.";
+      $("auditSummary").textContent = "النتيجة الآن: " + okCount + " متاحة من " + list.length + (pending ? " (بعض الفحوص ما زالت تعمل)" : "") + ". قارن الجدول مع زميلك.";
     }
 
     function buildItems(devices) {
@@ -1856,7 +1995,7 @@
     function doAudit() {
       var btn = $("auditBtn");
       btn.disabled = true;
-      btn.textContent = "جارٍ فحص جهازكِ…";
+      btn.textContent = "جارٍ فحص الجهاز…";
       return enumerateSafe().then(function (devices) {
         var items = buildItems(devices);
         state.audit = items;
@@ -1871,11 +2010,11 @@
           return items;
         });
       }).catch(function () {
-        toast("تعذّر إكمال الفحص. أعيدي المحاولة.");
+        toast("تعذّر إكمال الفحص. أعد المحاولة.");
         return state.audit || [];
       }).then(function (items) {
         btn.disabled = false;
-        btn.textContent = "أعيدي الفحص";
+        btn.textContent = "إعادة الفحص";
         return items;
       });
     }
@@ -1928,14 +2067,14 @@
 
     function updateQuizStatus() {
       var answered = state.quiz.filter(function (v) { return v != null; }).length;
-      $("quizStatus").textContent = "أجبتِ " + answered + " من 3";
+      $("quizStatus").textContent = "الإجابات: " + answered + " من 3";
     }
 
     function fillChips(container, names) {
       container.replaceChildren();
       if (!names.length) {
         var s = document.createElement("span");
-        s.textContent = "اعتمدتِ على المحاكاة — وهذا حل تصميمي صحيح";
+        s.textContent = "الاعتماد على المحاكاة حل تصميمي صحيح";
         container.appendChild(s);
         return;
       }
@@ -1968,8 +2107,8 @@
       $("cert").hidden = false;
       $("certScore").textContent = score + " / 3";
       $("certMsg").textContent = score === 3
-        ? "أحسنتِ! اخترتِ الحساس المناسب في كل موقف، وحميتِ وضوح الشاشة والبطارية وثبات التطبيق."
-        : "أتممتِ التحدي. راجعي التفسير تحت كل موقف، ثم أعيدي الأسئلة إن أردتِ رفع النتيجة.";
+        ? "أحسنت! الحساس المناسب ظاهر في كل موقف، مع حماية وضوح الشاشة والبطارية وثبات التطبيق."
+        : "اكتمل التحدي. راجع التفسير تحت كل موقف، ثم أعد الأسئلة لرفع النتيجة.";
       $("certSensors").textContent = "…";
       renderProgress(5, true);
       burst();
@@ -2026,12 +2165,12 @@
       fb.hidden = false;
       if (choice === 1) {
         fb.className = "feedback is-good";
-        fb.textContent = "أحسنتِ! الدقة العالية عند الحاجة ثم إيقاف GPS يحمي البطارية. هذا توازن تصميم ذكي.";
+        fb.textContent = "أحسنت! الدقة العالية عند الحاجة ثم إيقاف GPS يحمي البطارية. هذا توازن تصميم ذكي.";
         playOk();
         buzz(15);
       } else {
         fb.className = "feedback is-bad";
-        fb.textContent = "الدقة العالية المستمرة تستنزف البطارية حتى وأنتِ لا تتابعين طلبًا. اسألي: هل المهمة تحتاج الموقع الآن؟";
+        fb.textContent = "الدقة العالية المستمرة تستنزف البطارية حتى من غير طلب نشط. اسأل: هل المهمة تحتاج الموقع الآن؟";
         playBad();
         buzz(30);
       }
@@ -2088,10 +2227,10 @@
       $("battWarn").hidden = true;
       $("battBar").style.width = "0%";
       $("battLabel").textContent = "أثر تقديري على البطارية أثناء التتبع: 0%";
-      $("battNote").textContent = "ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّليه أثناء الرحلة فقط.";
+      $("battNote").textContent = "ترك GPS بأعلى دقة يعمل باستمرار يستنزف البطارية. في تطبيق التوصيل فعّل التتبع أثناء الرحلة فقط.";
       drawSpark();
       goTo(1);
-      toast("بدأتِ التجربة من جديد. ارسمي من جديد في المحطة الأولى.");
+      toast("بدأت التجربة من جديد. ارسم من جديد في المحطة الأولى.");
       playChime();
     }
 
@@ -2180,6 +2319,7 @@
       renderProgress(0, false);
       updateDock();
       bind();
+      startGate();
     }
 
     init();
